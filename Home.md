@@ -371,7 +371,21 @@ Vivaldiでは、著作権の問題からもちフィルタ、たまごフィル�
   
   これはいわゆるsoft anti-adblockで、対策せずともContinue without disablingをクリックすることでコンテンツを閲覧することができます。そのためuBlock Origin、AdGuardともメインのフィルタでは対策せず、迷惑系フィルタ（uBlock filters - Annoyances, AdGuard Annoyances）で対応しています。また、EasyPrivacy, Peter Lowe’s Ad and tracking server list, AdGuard追跡防止フィルタのいずれかを使用することでも大部分回避できます。個別に対策したい場合、uBlock Originでは`hoge.com##+js(acis, document.createElement, admiral)`、AdGuardでは`hoge.com#%#//scriptlet("abort-current-inline-script", "document.createElement", "admiral")`を追加してください。
 
-  7. 上記以外
+  7. AdUnblockerの場合
+
+  以下のようなUIです。
+  
+  ![adunblocker](https://user-images.githubusercontent.com/58900598/125160495-27080080-e1b8-11eb-918a-e0dcd36042ed.png)
+  
+  uBlock Originでは基本的にみないはずです。AdGuardでは以下を追加してみてください。
+
+  ```
+  hoge.com#%#//scriptlet("set-constant", "adsbygoogle.length", "undefined")
+  ||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$script,xmlhttprequest,redirect=googlesyndication-adsbygoogle,domain=hoge.com
+  ```
+  iOS版AdGuardでは`@@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$domain=hoge.com`を追加してみてください。
+
+  8. 上記以外
   
   アンチ広告ブロックプラグインにはほかにも多くのファミリーがあり、ここで網羅することはできません。また、独自実装のものも増えています。以下ではそうした場合にもしかしたら機能するかもしれない簡易的な対処をまとめます。
 
