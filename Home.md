@@ -338,8 +338,9 @@ Vivaldiでは、著作権の問題からもちフィルタ、たまごフィル�
   
   ![deblocker_var1](https://user-images.githubusercontent.com/58900598/117489530-b02c6c80-afa8-11eb-8ed1-7ceb5c6f4bf1.png)
   
-  uBlock Originでは現在、基本的にみることはありません。ただ、DeBlockerは開発が活発なため将来バイパスされる可能性はあります。AdGuardでは以下を追加してください。ただし、DNSフィルタリングが有効だと効きません。報告いただければDNSフィルタリングを有効にしたままでの対策を提供いたしますが、マニュアル化は困難です。
+  uBlock Originでは、基本的にみることはありませんが、Firefoxのトラッキング防止機能を利用している場合（標準ではプライベートブラウジング利用時）に遭遇することがあります。その場合は`hoge.com##+js(acis, eval, replace)`を追加してみてください。AdGuardでは以下を追加してみてください。ただ、DeBlockerは開発が活発でバリエーションが多数あるため効かないこともあります。
   ```
+  hoge.com#%#//scriptlet("prevent-addEventListener", "DOMContentLoaded", "adsBlocked")
   ||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$script,xmlhttprequest,redirect=googlesyndication-adsbygoogle,domain=hoge.com
   ||googleads.g.doubleclick.net/pagead/id$script,xmlhttprequest,redirect=nooptext,domain=hoge.com
   ```
@@ -377,7 +378,7 @@ Vivaldiでは、著作権の問題からもちフィルタ、たまごフィル�
   
   ![adunblocker](https://user-images.githubusercontent.com/58900598/125160495-27080080-e1b8-11eb-918a-e0dcd36042ed.png)
   
-  uBlock Originでは基本的にみないはずです。AdGuardでは以下を追加してみてください。
+  uBlock Originでは基本的にみないはずですが、Firefoxのトラッキング防止機能を利用している場合（標準ではプライベートブラウジング利用時）に遭遇することがあります。その場合は`hoge.com##+js(nostif, css_class.show)`を追加してください。AdGuardでは以下を追加してみてください。
 
   ```
   hoge.com#%#//scriptlet("set-constant", "adsbygoogle.length", "undefined")
