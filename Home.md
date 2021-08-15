@@ -1,6 +1,6 @@
 ## 広告ブロック FAQ
 
-最終更新：2021/08/12
+最終更新：2021/08/16
 
 内容は各項目執筆時点のものですのでご了承ください。脚注は少し詳しい方向けです。
 
@@ -18,7 +18,7 @@
 
   詳しい方向け補足：ABPがダメな理由としてよく「控えめな広告の許可」が挙げられますが、これはオプションから無効にすれば信用面を除いて問題になりません。もちろん信用は大事ですが、機能面の話をほとんど見かけないため、少し補足します。ABPではuBlock Originでいうprocedural cosmetic filtersとスクリプトレットをまとめてスニペットと呼んでいますが、ABPのスニペットは、hide-if-contains-image-hashのような、必要性がよくわからない非表示系に偏っています。一方で、uBlock Originのset.jsに相当するoverride-property-readなどは2020年8月にようやく実装される始末で、ブロックに役立つ機能は大きく後れをとっています。また、uBlock Originが、たとえほとんどのユーザーが気づかないレベルでもパフォーマンスに大変気を遣っているのに対し<sup>3</sup>、ABPは特定サイトのみにせよクライエントサイドで機械学習（TensorFlow）を走らせるなど、多少のパフォーマンス低下はやむを得ないと考えているように見えます。人間がカバーしきれない部分を機械学習で補う発想自体は悪くないと思いますが。
   
-  <sub>1: [Firefox版uBlock Origin公式ページ](https://addons.mozilla.org/ja/firefox/addon/ublock-origin/)より引用：「この拡張機能は、あらかじめ設定されているフィルターのリストが無ければ意味を成しません。ですので、何かしらの形で貢献したいと考えることがあった時は、これらのリストを無料で懸命に更新し続けている方々を思い出してください。」また、[AdGuardTeam/AdGuardFilters](https://github.com/AdguardTeam/AdguardFilters)（AdGuardのフィルタ専門レポジトリ）の副題："The place where ads are actually blocked"</sub>
+  <sub>1: [Firefox版uBlock Origin公式ページ](https://addons.mozilla.org/ja/firefox/addon/ublock-origin/)：「この拡張機能は、あらかじめ設定されているフィルターのリストが無ければ意味を成しません。ですので、何かしらの形で貢献したいと考えることがあった時は、これらのリストを無料で懸命に更新し続けている方々を思い出してください。」、[uBlock Origin Github公式ページの一節](https://github.com/gorhill/uBlock/wiki/Why-don%27t-you-accept-donations%3F)："Have a thought for the maintainers of the various lists. These lists are everything. This can't be emphasized enough."、また、[AdGuardTeam/AdGuardFilters](https://github.com/AdguardTeam/AdguardFilters)（AdGuardのフィルタ専門レポジトリ）の副題："The place where ads are actually blocked"</sub>
 
   <sub>2: ABPでは+jsや:styleといった文法が機能しないのが致命的です。これらはページにスクリプトや特定のCSSを挿入するもので、アンチ広告ブロックや迂回広告などに対処するうえで強力な武器になります。実はスクリプトについてはABPも対応しているのですが、ABP用の文法で書く必要があります。</sub>
 
@@ -290,8 +290,10 @@ Vivaldiでは、著作権の問題からもちフィルタ、たまごフィル�
 <details>
 
 <summary><strong>A20</strong></summary>
+  
+  2021年8月16日追記：Gizmodoで[扱われた](https://www.gizmodo.jp/2021/08/how-your-ad-blocker-can-track-you-across-the-web.html)ように、すでにFingerprintJSにオプションとして組み込まれていたようです。ただ[こちら(https://fingerprintjs.com/blog/ad-blocker-fingerprinting/)をみる限り、実際にFingerprintJSユーザーが有効利用するには壁がありますし、uBlock Originをご利用であれば「汎用的な要素隠蔽フィルターを無視する」のチェックにより防御可能です。そもそもEasyPrivacyではFingerprintJSを汎用フィルタであらかたブロックしており、スクリプトがリネームされている場合も見つけ次第対応しています。
 
-  理論上は可能ですが、心配するのはまったくの杞憂です。たとえば[このテストページ](https://browserleaks.com/proxy)で体験できますが、この程度では誤判定が多くとても実用にならないでしょう。それでいて、日常的にリクエストログをみているフィルタ作者にはリストのフィンガープリンティングを試みているのが手に取るようにわかります。精度を高めようとすればなおさら隠すのは難しくなりますし、各リストの変更に追随する手間もかかります。実際にリストのフィンガープリントが疑われる例の報告はありませんし、みたこともありません。そもそも、広告ブロックユーザーのみが対象で、かつ大多数のユーザーが標準リストを使っている<sup>26</sup>時点でフィンガープリントとしては使い物にならず、やるとしたら趣味にしかなりません。ブラウザベンダーがフィンガープリント制限への動きを強めているとはいえ、既存のフィンガープリントライブラリはこんなものとは比較にならないほど高精度の判別が可能なので、それを適当にリネームして使うほうがはるかに賢明です（実際そういう例はあります。ただし多くはリネームすらしておらず、EasyPrivacyや雪フィルタの汎用ルールでブロックできます）。
+  ~~理論上は可能ですが、~~心配するのはまったくの杞憂です。たとえば[このテストページ](https://browserleaks.com/proxy)で体験できますが、この程度では誤判定が多くとても実用にならないでしょう。それでいて、日常的にリクエストログをみているフィルタ作者にはリストのフィンガープリンティングを試みているのが手に取るようにわかります。精度を高めようとすればなおさら隠すのは難しくなりますし、各リストの変更に追随する手間もかかります。実際にリストのフィンガープリントが疑われる例の報告はありませんし、みたこともありません。そもそも、広告ブロックユーザーのみが対象で、かつ大多数のユーザーが標準リストを使っている<sup>26</sup>時点でフィンガープリントとしては使い物にならず、やるとしたら趣味にしかなりません。ブラウザベンダーがフィンガープリント制限への動きを強めているとはいえ、既存のフィンガープリントライブラリはこんなものとは比較にならないほど高精度の判別が可能なので、それを適当にリネームして使うほうがはるかに賢明です（実際そういう例はあります。ただし多くはリネームすらしておらず、EasyPrivacyや雪フィルタの汎用ルールでブロックできます）。
 
   <sub>26: 言語・地理による違いなどは、こんな手段を使わなくても判別できます。</sub>
 
@@ -392,7 +394,25 @@ Vivaldiでは、著作権の問題からもちフィルタ、たまごフィル�
   ```
   iOS版AdGuardでは`@@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$domain=hoge.com`を追加してみてください。
 
-  8. 上記以外
+  8. ai_front Anti-adblockの場合
+
+  以下のようなUIです。
+  
+  ![ai_front_var1](https://user-images.githubusercontent.com/58900598/129487876-ad195659-aad4-47b3-8508-ff12d5ba82fa.png)
+  
+  ![ai_front_var2](https://user-images.githubusercontent.com/58900598/129487895-04fb7607-13cd-409f-9174-ae73bd23e9b0.png)
+  
+  uBlock Originでは`hoge.com##+js(acis, String.prototype.charCodeAt, ai_)`、AdGuardでは`hoge.com#%#//scriptlet("abort-current-inline-script", "String.prototype.charCodeAt", "ai_adb")`を追加してください。iOS版AdGuardでは、コンテンツブロッカーに以下を追加したうえで、DNSフィルタリングを一時無効にしてください。
+  ```
+  @@||hoge.com^generichide
+  @@/wp-content/plugins/ad-inserter/*$domain=hoge.com
+  @@||contextual.media.net/dmedianet.js$domain=hoge.com
+  @@||ib.adnxs.com^$image,domain=hoge.com
+  @@||router.infolinks.com/dyn/apn-usync?$image,domain=hoge.com
+
+  ```
+
+  9. 上記以外
   
   アンチ広告ブロックプラグインにはほかにも多くのファミリーがあり、ここで網羅することはできません。また、独自実装のものも増えています。以下ではそうした場合にもしかしたら機能するかもしれない簡易的な対処をまとめます。
 
