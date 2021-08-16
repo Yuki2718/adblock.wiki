@@ -335,8 +335,12 @@ Vivaldiでは、著作権の問題からもちフィルタ、たまごフィル�
   uBlock Originでは`hoge.com##+js(nosiif, visibility, 1000)`、AdGuardでは`hoge.com#%#//scriptlet("prevent-bab")`を追加してください。iOS版AdGuardでは、コンテンツブロッカーに`@@||hoge.com^$generichide`を追加してみてください（これだけではダメな場合もあります）。姉妹品にFuckAdBlockがありますが、日本のサイトでは最近ほぼみないため割愛します。
 
   3. Google Funding Choice Anti-adblockの場合
+  
+  以下のようなUIです。
+  
+  ![gfc_var1](https://user-images.githubusercontent.com/58900598/129499640-e02bc56a-ffe2-43be-8cf8-a86e37d170c7.png)
 
-  UIはバリエーションが多いので割愛しますが、日本のサイトであれば日本語でサイトの名前が警告メッセージに含まれていることが多い（常にではありません）のが特徴といえるかもしれません。×ボタンで消せるタイプのものもあります。uBlock Originでは、uBlock filtersが有効ならめったにみることはありません。AdGuardでは`hoge.com#$#body { overflow: visible !important; }`と`hoge.com#$#body div.fc-ab-root { display: none !important; }`を一行ずつ追加してください。iOS版AdGuardでは、コンテンツブロッカーに`@@||hoge.com^$generichide`を追加してください。
+  ×ボタンで消せるタイプのものもあります。uBlock Originでは、uBlock filtersが有効ならめったにみることはありません。AdGuardでは`hoge.com#$#body { overflow: visible !important; }`と`hoge.com#$#body div.fc-ab-root { display: none !important; }`を一行ずつ追加してください。iOS版AdGuardでは、コンテンツブロッカーに`@@||hoge.com^$generichide`を追加してください。
 
   4. mdpDeBlockerの場合
 
