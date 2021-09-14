@@ -350,7 +350,7 @@ Vivaldiでは、著作権の問題からもちフィルタ、たまごフィル�
 
   ![deblocker_var2 ](https://user-images.githubusercontent.com/58900598/128063547-13de4703-bcaa-4cac-9824-da7afc18d230.png)
   
-  uBlock Originでは基本的にみることはありませんが、Firefoxのトラッキング防止機能を利用している場合（標準ではプライベートブラウジング利用時）に遭遇することがあります。その場合は`hoge.com##+js(aeld, DOMContentLoaded, adsBlocked)`を追加してみてください。AdGuardでは以下を追加してみてください。ただ、DeBlockerは開発が活発でバリエーションが多数あるため効かないこともあります。
+  uBlock Originの場合は`hoge.com##+js(aeld, DOMContentLoaded, adsBlocked)`を追加してみてください。AdGuardでは以下を追加してみてください。
   ```
   hoge.com#%#//scriptlet("prevent-addEventListener", "DOMContentLoaded", "adsBlocked")
   ||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$script,xmlhttprequest,redirect=googlesyndication-adsbygoogle,domain=hoge.com
@@ -431,8 +431,9 @@ Vivaldiでは、著作権の問題からもちフィルタ、たまごフィル�
 
   AdGuard：まず、DNSフィルタリングを無効化して以下を追加
   ```
+  $image,redirect-rule=1x1-transparent.gif,domain=hoge.com
+  ||googlesyndication.com/pagead/js/adsbygoogle.js$script,xmlhttprequest,redirect-rule=googlesyndication-adsbygoogle,domain=hoge.com
   @@||hoge.com^$generichide
-  ||googlesyndication.com/pagead/js/adsbygoogle.js$script,xmlhttprequest,redirect=googlesyndication-adsbygoogle,domain=hoge.com
   ```
   ダメなら`||hoge.com^$csp=script-src 'self' 'unsafe-eval' http: https:`に切り替え（DNSフィルタリングを無効化した人は戻してよい）、ただしサイトの機能を壊す可能性が高い。
 
