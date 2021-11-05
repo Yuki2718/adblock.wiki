@@ -24,7 +24,7 @@
   - EyeoはもはやAdblock Plusに関してなにも開発していない。半分壊れた機能を加えた年一度のメジャーリリース、去年のものなど実質コードの再構成だけ。`https://gitlab.com/eyeo/adblockplus/abc/adblockpluscore/-/issues/123`などはパッチも既にあり、それを適用するだけなのに放置
   - Webは常に進化し続けているのでそれに応じてソフトウェアも進化しなければならない、事実、uBlock Originは進化し続けている（例：CNAMEクローキング）。（ABPとuBlock Originの）差はもはや素人の目にも明らか
 
-  実際、`https://github.com/abp-filters/abp-filters-anti-cv/issues/37`などは二年間も放置されています。このあとManifest v3の話もされていますが、同APIは現時点ではセキュリティ上の意味がほとんどないためAdGuard CTOのAndrey Meshkovは中間的な布石（将来、"fully declarative extensions with no code execution"に移行するため）とみているようです。コンテンツブロッカーにとってManifest v3の真の問題は上述のような進化を妨げること（新機能が必要になるたびブラウザ開発側にそれを求めなけらばならない）ですが、もともと新機能をほとんど開発していないABPはそれほど影響を受けません。
+  実際、`https://github.com/abp-filters/abp-filters-anti-cv/issues/37`などは二年間も放置されています。このあとManifest v3の話もされていますが、同APIは現時点ではセキュリティ上の意味がほとんどないためAdGuard CTOのAndrey Meshkovは中間的な布石（将来、"fully declarative extensions with no code execution"に移行するため）とみているようです。コンテンツブロッカーにとってManifest v3の真の問題は上述のような進化を妨げること（新機能が必要になるたびブラウザ開発側にそれを求めなければならない）ですが、もともと新機能をほとんど開発していないABPはそれほど影響を受けません。
   
   <sub>1: [Firefox版uBlock Origin公式ページ](https://addons.mozilla.org/ja/firefox/addon/ublock-origin/)：「この拡張機能は、あらかじめ設定されているフィルターのリストが無ければ意味を成しません。ですので、何かしらの形で貢献したいと考えることがあった時は、これらのリストを無料で懸命に更新し続けている方々を思い出してください。」、[uBlock Origin Github公式ページの一節](https://github.com/gorhill/uBlock/wiki/Why-don%27t-you-accept-donations%3F)："Have a thought for the maintainers of the various lists. These lists are everything. This can't be emphasized enough."、また、[AdGuardTeam/AdGuardFilters](https://github.com/AdguardTeam/AdguardFilters)（AdGuardのフィルタ専門リポジトリ）の副題："The place where ads are actually blocked"</sub>
 
