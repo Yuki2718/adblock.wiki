@@ -1,1 +1,1 @@
-## [Japanese FAQ](FAQ-ja.md)
+## [Japanese FAQ](https://github.com/Yuki2718/adblock/wiki/FAQ-ja)
