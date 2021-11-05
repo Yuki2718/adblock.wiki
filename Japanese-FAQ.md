@@ -18,13 +18,13 @@
 
   詳しい方向け補足：ABPがダメな理由としてよく「控えめな広告の許可」が挙げられますが、これはオプションから無効にすれば信用面を除いて問題になりません。もちろん信用は大事ですが、機能面の話をほとんど見かけないため、少し補足します。ABPではuBlock Originでいうprocedural cosmetic filtersとスクリプトレットをまとめてスニペットと呼んでいますが、ABPのスニペットは、hide-if-contains-image-hashのような、必要性がよくわからない非表示系に偏っています。一方で、uBlock Originのset.jsに相当するoverride-property-readなどは2020年8月にようやく実装される始末で、ブロックに役立つ機能は大きく後れをとっています。また、uBlock Originが、たとえほとんどのユーザーが気づかないレベルでもパフォーマンスに大変気を遣っているのに対し<sup>3</sup>、ABPは特定サイトのみにせよクライアントサイドで機械学習（TensorFlow）を走らせるなど、多少のパフォーマンス低下はやむを得ないと考えているように見えます。人間がカバーしきれない部分を機械学習で補う発想自体は悪くないと思いますが。
 
-  <sub>興味ある方向け余談（2021年11月5日）：元ABP開発者で現在はuBlock Originにも貢献しているManish Jethani氏が8月に（ABPメンバーもいるにもかかわらず）List Authors Chatで暴露してくれた話をかいつまんで紹介します。
+  興味ある方向け余談（2021年11月5日）：元ABP開発者で現在はuBlock Originにも貢献しているManish Jethani氏が8月に（ABPメンバーもいるにもかかわらず）List Authors Chatで暴露してくれた話をかいつまんで紹介します。
   
   - 昨年夏に多くのEyeo社員が辞めた
   - EyeoはもはやAdblock Plusに関してなにも開発していない。半分壊れた機能を加えた年一度のメジャーリリース、去年のものなど実質コードの再構成だけ。`https://gitlab.com/eyeo/adblockplus/abc/adblockpluscore/-/issues/123`などはパッチも既にあり、それを適用するだけなのに放置
   - Webは常に進化し続けているのでそれに応じてソフトウェアも進化しなければならない、事実、uBlock Originは進化し続けている（例：CNAMEクローキング）。（ABPとuBlock Originの）差はもはや素人の目にも明らか
 
-  実際、`https://github.com/abp-filters/abp-filters-anti-cv/issues/37`などは二年間も放置されています。このあとManifest v3の話もされていますが、同APIは現時点ではセキュリティ上の意味がほとんどないためAdGuard CTOのAndrey Meshkovは中間的な布石（将来、"fully declarative extensions with no code execution"に移行するため）とみているようです。コンテンツブロッカーにとってManifest v3の真の問題は上述のような進化を妨げること（新機能が必要になるたびブラウザ開発側にそれを求めなけらばならない）ですが、もともと新機能をほとんど開発していないABPはそれほど影響を受けません。<sub>
+  実際、`https://github.com/abp-filters/abp-filters-anti-cv/issues/37`などは二年間も放置されています。このあとManifest v3の話もされていますが、同APIは現時点ではセキュリティ上の意味がほとんどないためAdGuard CTOのAndrey Meshkovは中間的な布石（将来、"fully declarative extensions with no code execution"に移行するため）とみているようです。コンテンツブロッカーにとってManifest v3の真の問題は上述のような進化を妨げること（新機能が必要になるたびブラウザ開発側にそれを求めなけらばならない）ですが、もともと新機能をほとんど開発していないABPはそれほど影響を受けません。
   
   <sub>1: [Firefox版uBlock Origin公式ページ](https://addons.mozilla.org/ja/firefox/addon/ublock-origin/)：「この拡張機能は、あらかじめ設定されているフィルターのリストが無ければ意味を成しません。ですので、何かしらの形で貢献したいと考えることがあった時は、これらのリストを無料で懸命に更新し続けている方々を思い出してください。」、[uBlock Origin Github公式ページの一節](https://github.com/gorhill/uBlock/wiki/Why-don%27t-you-accept-donations%3F)："Have a thought for the maintainers of the various lists. These lists are everything. This can't be emphasized enough."、また、[AdGuardTeam/AdGuardFilters](https://github.com/AdguardTeam/AdguardFilters)（AdGuardのフィルタ専門リポジトリ）の副題："The place where ads are actually blocked"</sub>
 
