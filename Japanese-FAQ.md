@@ -21,10 +21,8 @@
   興味ある方向け余談（2021年11月5日）：元ABP開発者で現在はuBlock Originにも貢献しているManish Jethani氏が8月に（ABPメンバーもいるにもかかわらず）List Authors Chatで暴露してくれた話をかいつまんで紹介します。
   
   - 昨年夏に多くのEyeo社員が辞めた
-  - EyeoはもはやAdblock Plusに関してなにも開発していない。半分壊れた機能を加えた年一度のメジャーリリース、去年のものなど実質コードの再構成だけ。`https://gitlab.com/eyeo/adblockplus/abc/adblockpluscore/-/issues/123`などはパッチも既にあり、それを適用するだけなのに放置
-  - Webは常に進化し続けているのでそれに応じてソフトウェアも進化しなければならない、事実、uBlock Originは進化し続けている（例：CNAMEクローキング）。（ABPとuBlock Originの）差はもはや素人の目にも明らか
-
-  実際、`https://github.com/abp-filters/abp-filters-anti-cv/issues/37`などは二年間も放置されています。このあとManifest V3の話もされていますが、同APIは現時点ではセキュリティ上の意味がほとんどないためAdGuard CTOのAndrey Meshkovは中間的な布石（将来、"fully declarative extensions with no code execution"に移行するため）とみているようです。コンテンツブロッカーにとってManifest V3の真の問題は上述のような進化を妨げること（新機能が必要になるたびブラウザ開発側にそれを求めなければならない）ですが、もともと新機能をほとんど開発していないABPはそれほど影響を受けません。
+  - EyeoはもはやAdblock Plusに関してなにも開発していない。半分壊れた機能を加えた年一度のメジャーリリース、去年のものなど実質的にコードの再構成だけ。`https://gitlab.com/eyeo/adblockplus/abc/adblockpluscore/-/issues/123`などはパッチも既にあり、それを適用するだけなのに放置
+  - Webは常に進化し続けているのでそれに応じてソフトウェアも進化しなければならない。事実、uBlock Originは進化し続けている（例：CNAMEクローキング）。（ABPとuBlock Originの）差はもはや素人の目にも明らか
   
   <sub>1: [Firefox版uBlock Origin公式ページ](https://addons.mozilla.org/ja/firefox/addon/ublock-origin/)：「この拡張機能は、あらかじめ設定されているフィルターのリストが無ければ意味を成しません。ですので、何かしらの形で貢献したいと考えることがあった時は、これらのリストを無料で懸命に更新し続けている方々を思い出してください。」、[uBlock Origin Github公式ページの一節](https://github.com/gorhill/uBlock/wiki/Why-don%27t-you-accept-donations%3F)："Have a thought for the maintainers of the various lists. These lists are everything. This can't be emphasized enough."、また、[AdGuardTeam/AdGuardFilters](https://github.com/AdguardTeam/AdguardFilters)（AdGuardのフィルタ専門リポジトリ）の副題："The place where ads are actually blocked"</sub>
 
@@ -62,11 +60,13 @@
 
 <summary><strong>A4</strong></summary>
 
-  まず、専門外ですので以下には間違った点があるかもしれません。<strong>広告ブロック拡張自体はManifest V3準拠のDeclarative Net Request APIでも可能です</strong>。V3移行で広告ブロック拡張が死ぬかのような主張は的外れです。しかし、現状のまま移行されるとuBlock Originのような[高度で柔軟な機能を持った拡張機能](https://twitter.com/gorhill/status/1316734012963119105)は死滅します。それ以上に、少数のボランティアに頼っている現在のフィルタコミュニティは打撃を受けるでしょう<sup>4</sup>。既にiOSは大きな負担となっています。広告ブロックコミュニティ側も、Manifest V3のすべてに反対しているわけではもちろんなく、ちゃんと意味のある制約は受け入れる意思を[示しています](https://github.com/uBlockOrigin/uBlock-issues/issues/338#issuecomment-534261690)。批判の要点は、プライバシー保護が目的というなら[筋違いではないか](https://www.eff.org/ja/deeplinks/2019/07/googles-plans-chrome-extensions-wont-really-help-security)という点と、広告ブロックコミュニティの実情を[理解していない](https://adguard.com/ja/blog/how-ad-blocking-is-done.html)という点が大きいのではないかと思います<sup>5</sup>。webRequest APIのうちブロック以外は残るため、Chromiumチームが挙げているような悪用はManifest V3でも可能で、プライバシー保護への直接的な効果はほぼありません。現状（2021年04月）ではV2がいつ切り捨てられるのか、V3がこのまま実装されるのか、企業向けに残されるというブロッキングwebRequest APIには誰がアクセス可能なのか等、不明なことが多くあまりコメントできることはありません。ちなみに、[Ad Blocker Developer Summit 2020](https://adblockerdevsummit.com/)において、Mozillaも長期的にはwebRequest APIを切り捨て、Declarative Net Request APIに移行する予定であることが[示されました](https://www.youtube.com/watch?v=tpDFS-GUytg)。発表を行ったRob Wu氏にPeter Lowe氏が質問したところ、「Declarative Net Request APIが代替として十分なものになってからの話で、すぐではない」とのことですが。
+  まず、専門外ですので以下には間違った点があるかもしれません。<strong>広告ブロック拡張自体はManifest V3準拠のDeclarative Net Request APIでも可能です</strong>。V3移行で広告ブロック拡張が死ぬかのような主張は的外れです。しかし、現状のまま移行されるとuBlock Originのような[高度で柔軟な機能を持った拡張機能](https://twitter.com/gorhill/status/1316734012963119105)は死滅します。それ以上に、少数のボランティアに頼っている現在のフィルタコミュニティは打撃を受けるでしょう<sup>4</sup>。既にiOSは大きな負担となっています。広告ブロックコミュニティ側も、Manifest V3のすべてに反対しているわけではもちろんなく、ちゃんと意味のある制約は受け入れる意思を[示しています](https://github.com/uBlockOrigin/uBlock-issues/issues/338#issuecomment-534261690)。批判の要点は、プライバシー保護が目的というなら[筋違いではないか](https://www.eff.org/ja/deeplinks/2019/07/googles-plans-chrome-extensions-wont-really-help-security)という点と、広告ブロックコミュニティの実情を[理解していない](https://adguard.com/ja/blog/how-ad-blocking-is-done.html)という点が大きいのではないかと思います<sup>5</sup>。webRequest APIのうちブロック以外は残るため、Chromiumチームが挙げているような悪用はManifest V3でも可能で、プライバシー保護への直接的な効果はほぼありません。[Googleの計画](https://developer.chrome.com/docs/extensions/mv3/mv2-sunset/)では2023年1月にManifest V2に基づく拡張機能が一般には使えなくなるため、uBlock OriginがChromiumベースのブラウザ上で使えなくなるものと予想されます。  
+  
+  現状（2021年04月）ではV2がいつ切り捨てられるのか、V3がこのまま実装されるのか、企業向けに残されるというブロッキングwebRequest APIには誰がアクセス可能なのか等、不明なことが多くあまりコメントできることはありません。ちなみに、[Ad Blocker Developer Summit 2020](https://adblockerdevsummit.com/)において、Mozillaも長期的にはwebRequest APIを切り捨て、Declarative Net Request APIに移行する予定であることが[示されました](https://www.youtube.com/watch?v=tpDFS-GUytg)。発表を行ったRob Wu氏にPeter Lowe氏が質問したところ、「Declarative Net Request APIが代替として十分なものになってからの話で、すぐではない」とのことですが。
 
   <sub>4: 機械学習を使えばいいという人もいますが、現状ではフィルタコミュニティの代替になるようなものではありません。Adblock Plusは既にFacebookのフィルタ作成用に[機械学習を使っています](https://gitlab.com/eyeo/adblockplus/adblockpluscore/-/issues/98)し、Braveが関与している[AdGraph](https://arxiv.org/abs/1805.09155)をはじめ、機械学習を広告やトラッキングのブロックに使った論文は多く出ています。</sub>
 
-  <sub>5: 当初、Googleはパフォーマンスも理由に挙げていましたが、現行のAPIがまったく足かせになっていないデータが示されたためプライバシーに軸足を移しました。一方で、一般にはルール数の制約といったわかりやすい点ばかりが流布している気がします。ルール数は本題ではありません。そもそもuBlock Originが持つような高度な機能が必要となった背景には広告提供側とのいたちごっこが一因としてあります。Manifest V3に近いiOSではブロック側は圧倒的に不利な状況で、一部のアンチ広告ブロックや広告再挿入に対してはあきらめて広告を受け入れ、せいぜいそれがユーザーに目立たないよう誤魔化すのが精一杯です。</sub>
+  <sub>5: 当初、Googleはパフォーマンスも理由に挙げていましたが、現行のAPIがまったく足かせになっていないデータが示されたためプライバシーに軸足を移しました。一方で、一般にはルール数の制約といったわかりやすい点ばかりが流布している気がします。ルール数は本題ではありません。そもそもuBlock Originが持つような高度な機能が必要となった背景には広告提供側とのいたちごっこが一因としてあります。実際にAdGuardやuBlock Originは絶えず新機能を追加し続けてきましたが、Manifest V3下では多くの場合、ブラウザ開発側にそれを要求しなければならず、迅速に対応してもらえるか、そもそも対応してもらえるか自体保証はありません。</sub>
 
 </details>
 
