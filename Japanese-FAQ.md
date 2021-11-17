@@ -1,6 +1,6 @@
 ## 広告ブロック FAQ
 
-最終更新：2021/11/05
+最終更新：2021/11/18
 
 内容は各項目執筆時点のものですのでご了承ください。脚注は少し詳しい方向けです。
 
@@ -26,7 +26,7 @@
   
   <sub>1: [Firefox版uBlock Origin公式ページ](https://addons.mozilla.org/ja/firefox/addon/ublock-origin/)：「この拡張機能は、あらかじめ設定されているフィルターのリストが無ければ意味を成しません。ですので、何かしらの形で貢献したいと考えることがあった時は、これらのリストを無料で懸命に更新し続けている方々を思い出してください。」、[uBlock Origin Github公式ページの一節](https://github.com/gorhill/uBlock/wiki/Why-don%27t-you-accept-donations%3F)："Have a thought for the maintainers of the various lists. These lists are everything. This can't be emphasized enough."、また、[AdGuardTeam/AdGuardFilters](https://github.com/AdguardTeam/AdguardFilters)（AdGuardのフィルタ専門リポジトリ）の副題："The place where ads are actually blocked"</sub>
 
-  <sub>2: ABPでは+jsや:styleといった文法が機能しないのが致命的です。これらはページにスクリプトや特定のCSSを挿入するもので、アンチ広告ブロックや迂回広告などに対処するうえで強力な武器になります。実はスクリプトについてはABPも対応しているのですが、ABP用の文法で書く必要があります。</sub>
+  <sub>2: ABPでは+jsや:styleといった文法が機能しないのが致命的です。これらはページにスクリプトや特定のCSSを挿入するもので、アンチ広告ブロックや迂回広告などに対処するうえで強力な武器になります。実はスクリプトについてはABPも対応しているのですが、ABP用の文法で書く必要があります。しかも、ABPは非対応の文法を無視するのではなく、[それと類似したフィルタを当該ページですべて無効にしてしまいます](https://github.com/uBlockOrigin/uBlock-issues/issues/1785#issuecomment-954813522)。</sub>
 
   <sub>3: uBlock Originのパフォーマンス追及は徹底しており、拡張機能だけでなくフィルタにも容赦なく改善を求めてきます。たとえばEasyListの[この変更](https://github.com/easylist/easylist/commit/eca8326d7ac0fd71d67b8264d13e91293376cf73)はuBlock Origin開発者の要求に基づくもので、彼がベンチマーク上のパフォーマンス劣化に気づいたことが発端となっています。</sub>
 
@@ -219,7 +219,7 @@
 
 <summary><strong>A15</strong></summary>
 
-  細かいTipsはありますが、一番大切なのは[最小マッチング](https://github.com/gorhill/uBlock/wiki/Procedural-cosmetic-filters#important)を意識することです。通常の非表示ルールでもそうですが、Procedural cosmetic filtersにおいては[とくに](https://github.com/uBlockOrigin/uAssets/commit/8fd12b060148cfde8e53e70012733b089abf65bc#commitcomment-39037147)[重要](https://www.reddit.com/r/uBlockOrigin/comments/j4ewg7/best_practice_hasx_or_xupward/)で、最初のprocedural operatorが評価するノード数を最小化すべきです。これを怠るとたった一つのフィルタでも高CPU消費を[起こすことがあります](https://www.reddit.com/r/uBlockOrigin/comments/kg7224/youtube_homepage_loading_high_cpu/)。
+  細かいTipsはありますが、一番大切なのは[最小マッチング](https://github.com/gorhill/uBlock/wiki/Procedural-cosmetic-filters#important)を意識することです。通常の非表示ルールでもそうですが、Procedural cosmetic filtersにおいては[とくに](https://github.com/uBlockOrigin/uAssets/commit/8fd12b060148cfde8e53e70012733b089abf65bc#commitcomment-39037147)[重要](https://www.reddit.com/r/uBlockOrigin/comments/j4ewg7/best_practice_hasx_or_xupward/)で、最初のprocedural operatorが評価するノード数を最小化し、かつそのノードが存在するのはProcedural cosmetic filtersが必要なときのみとなるようにするのが理想です。これを怠るとたった一つのフィルタでも高CPU消費を[起こすことがあります](https://www.reddit.com/r/uBlockOrigin/comments/kg7224/youtube_homepage_loading_high_cpu/)。
 
 </details>
 
@@ -560,6 +560,8 @@ Vivaldiでは、著作権の問題からもちフィルタ、たまごフィル�
   - [なんJ AdGuard部](https://wikiwiki.jp/nanj-adguard/)：Androidのみならずあらゆるプラットフォームの広告ブロックについて、おもに初心者向けの情報が集約されています。誰でも編集できる関係上、一時的に荒らされて誤情報が書き込まれたり、トピックによっては編集者間の合意が得られないこともあったりするようですが、それを差し引いても総合的には価値があると思います。なお、随所に当FAQの内容が反映されているようです。
 
   - [uBlock Origin 再び ＠Firefox - おまえ、うまそうだな](http://a-kuma3.hatenablog.com/entry/ublock_origin_again_at_firefox)：uBlock Originのフィルタ文法について日本語で解説されています。uBlock Originの更新にも追随してくださっているようです。
+
+  - [uBlock Origin フィルター覚書（書き方・サンプル）- バグ取りの日々](https://www.bugbugnow.net/2021/09/ublock-filter.html)：uBlock Originのほぼ最新の文法がコンパクトにまとまっています。
 
   - [Pokapokaサイト ブロックフィルタの書き方（入門）](https://eeii0a5l.github.io/mochifilter_homepage/filterwriting/filterwriting.html)：もちフィルタ管理者様によるもので、上記ブログでは難しすぎる人向けです。ほかにも役立つ記事を書かれています。
 
