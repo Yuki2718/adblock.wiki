@@ -16,14 +16,10 @@
 
   2021年8月12日追記：ABPを開発しているeyeo社は、ついに[広告を提供する側にまわる](https://www.adexchanger.com/online-advertising/the-worlds-largest-ad-blocker-launches-a-dsp/)ようです。
 
-  詳しい方向け補足：ABPがダメな理由としてよく「控えめな広告の許可」が挙げられますが、これはオプションから無効にすれば信用面を除いて問題になりません。もちろん信用は大事ですが、機能面の話をほとんど見かけないため、少し補足します。ABPではuBlock Originでいうprocedural cosmetic filtersとスクリプトレットをまとめてスニペットと呼んでいますが、ABPのスニペットは、hide-if-contains-image-hashのような、必要性がよくわからない非表示系に偏っています。一方で、uBlock Originのset.jsに相当するoverride-property-readなどは2020年8月にようやく実装される始末で、ブロックに役立つ機能は大きく後れをとっています。また、uBlock Originが、たとえほとんどのユーザーが気づかないレベルでもパフォーマンスに大変気を遣っているのに対し<sup>3</sup>、ABPは特定サイトのみにせよクライアントサイドで機械学習（TensorFlow）を走らせるなど、多少のパフォーマンス低下はやむを得ないと考えているように見えます。人間がカバーしきれない部分を機械学習で補う発想自体は悪くないと思いますが。
+  2022年2月6日追記：AdBlockは2015年に何者かに[買収されました](https://it.srad.jp/story/15/10/03/0122240/)が、実はそれがABP開発元の[eyeo社であることが2021年に判明しました](https://omr.com/de/eyeo-adblock-plus-update/)。uBlock（Originでない方）は2018年にAdBlockに買収されているため、eyeo社はuBlockも買収していたことになります。
 
-  興味ある方向け余談（2021年11月5日）：元ABP開発者で現在はuBlock Originにも貢献しているManish Jethani氏が8月に（ABPメンバーもいるにもかかわらず）List Authors Chatで暴露してくれた話をかいつまんで紹介します。
-  
-  - 昨年夏に多くのEyeo社員が辞めた
-  - EyeoはもはやAdblock Plusに関してなにも開発していない。半分壊れた機能を加えた年一度のメジャーリリース、去年のものなど実質的にコードの再構成だけ。`https://gitlab.com/eyeo/adblockplus/abc/adblockpluscore/-/issues/123`などはパッチも既にあり、それを適用するだけなのに放置
-  - Webは常に進化し続けているのでそれに応じてソフトウェアも進化しなければならない。事実、uBlock Originは進化し続けている（例：CNAMEクローキング）。（ABPとuBlock Originの）差はもはや素人の目にも明らか
-  
+  詳しい方向け補足：ABPがダメな理由としてよく「控えめな広告の許可」が挙げられますが、これはオプションから無効にすれば信用面を除いて問題になりません。もちろん信用は大事ですが、機能面の話をほとんど見かけないため、少し補足します。ABPではuBlock Originでいうprocedural cosmetic filtersとスクリプトレットをまとめてスニペットと呼んでいますが、ABPのスニペットは、hide-if-contains-image-hashのような、必要性がよくわからない非表示系に偏っています。一方で、uBlock Originのset.jsに相当するoverride-property-readなどは2020年8月にようやく実装される始末で、ブロックに役立つ機能は大きく後れをとっています。また、uBlock Originが、たとえほとんどのユーザーが気づかないレベルでもパフォーマンスに大変気を遣っているのに対し<sup>3</sup>、ABPは特定サイトのみにせよクライアントサイドで機械学習（TensorFlow）を走らせるなど、多少のパフォーマンス低下はやむを得ないと考えているように見えます。人間がカバーしきれない部分を機械学習で補う発想自体は悪くないと思いますが。
+ 
   <sub>1: [Firefox版uBlock Origin公式ページ](https://addons.mozilla.org/ja/firefox/addon/ublock-origin/)：「この拡張機能は、あらかじめ設定されているフィルターのリストが無ければ意味を成しません。ですので、何かしらの形で貢献したいと考えることがあった時は、これらのリストを無料で懸命に更新し続けている方々を思い出してください。」、[uBlock Origin Github公式ページの一節](https://github.com/gorhill/uBlock/wiki/Why-don%27t-you-accept-donations%3F)："Have a thought for the maintainers of the various lists. These lists are everything. This can't be emphasized enough."、また、[AdGuardTeam/AdGuardFilters](https://github.com/AdguardTeam/AdguardFilters)（AdGuardのフィルタ専門リポジトリ）の副題："The place where ads are actually blocked"</sub>
 
   <sub>2: ABPでは+jsや:styleといった文法が機能しないのが致命的です。これらはページにスクリプトや特定のCSSを挿入するもので、アンチ広告ブロックや迂回広告などに対処するうえで強力な武器になります。実はスクリプトについてはABPも対応しているのですが、ABP用の文法で書く必要があります。しかも、ABPは非対応の文法を無視するのではなく、[それと類似したフィルタを当該ページですべて無効にしてしまいます](https://github.com/uBlockOrigin/uBlock-issues/issues/1785#issuecomment-954813522)。</sub>
@@ -50,7 +46,7 @@
 
   2021年11月5日追記：Braveがカスタムフィルタの購読に[対応しました](https://github.com/brave/brave-browser/releases/tag/v1.31.87)。
 
-  [A1](https://github.com/Yuki2718/adblock/wiki/Japanese-FAQ#q1-adblock%E3%82%84adblock-plusabp%E3%81%A7%E3%81%AF%E3%83%80%E3%83%A1%E3%81%AA%E3%81%AE%E3%81%A7%E3%81%99%E3%81%8B)を参照していただきたいのですが、豆腐フィルタやもちフィルタが採用しているuBlock Origin文法に対応した組込みブロッカーは、PCでは私の知る限りBraveのみです。~~しかし、Braveは今のところカスタムフィルタの購読ができません~~（また、Rustの制約により一部の正規表現フィルタが機能しないなど、対応は不完全です）。Vivaldiはカスタムフィルタの購読ができますが、基本的な文法しかサポートしていません。Manifest V3問題から移行先にあげられることがありますが、2021年5月現在のVivaldiの実装ではむしろV3対応のブロック拡張のほうが自由度が高いです。
+  [A1](https://github.com/Yuki2718/adblock/wiki/Japanese-FAQ#q1-adblock%E3%82%84adblock-plusabp%E3%81%A7%E3%81%AF%E3%83%80%E3%83%A1%E3%81%AA%E3%81%AE%E3%81%A7%E3%81%99%E3%81%8B)を参照していただきたいのですが、豆腐フィルタやもちフィルタが採用しているuBlock Origin文法に対応した組込みブロッカーは、PCでは私の知る限りBraveのみです。~~しかし、Braveは今のところカスタムフィルタの購読ができません~~（また、Rustの制約により一部の正規表現フィルタが機能しないなど、対応は不完全です）。Vivaldiはカスタムフィルタの購読ができますが、基本的な文法しかサポートしていません。Manifest V3問題から移行先にあげられることがありますが、2021年5月現在のVivaldiの実装ではむしろV3対応のブロック拡張のほうが自由度が高いです。いずれにせよ、もし広告ブロック拡張機能をご利用になるのであれば組込みのブロッカーは完全に無効にするべきです。
 
 </details>
 
