@@ -1,6 +1,6 @@
 ## 広告ブロック FAQ
 
-最終更新：2021/11/24
+最終更新：2022/02/25
 
 内容は各項目執筆時点のものですのでご了承ください。脚注は少し詳しい方向けです。
 
@@ -12,19 +12,27 @@
 
 <summary><strong>A1</strong></summary>
 
-  **ダメです**。確かにそれらでも大部分の広告は消えるでしょう。ですが、AdBlockの日本用フィルタであるABP Japanese filtersは実質的に更新が停止しており、不具合の修正等は期待できません（ABPでは既に削除され、日本用フィルタ不在です）。現在の広告ブロッカーはフィルタに書かれたルールを強制するためのプログラムであり、フィルタこそが心臓部にあたります<sup>1</sup>。主要な日本語サイトの広告を大体除去するだけなら、100ほどのドメインをブロックするだけでもかなりの効果がありますが、一部の厄介なサイトに対応するには特殊な文法で書かれたフィルタが必要です。そして、<strong>主要な広告ブロッカーにはそれぞれ専用のフィルタ記法があり、それを無視して使うと十分な効果が得られません。</strong>今のところ、もちフィルタや豆腐フィルタといった主要な日本用フィルタが十分に性能を発揮できるのはuBlock Originだけであり、AdGuard（iOS版とコンテンツブロッカーを除く）が許容範囲といえる互換性を持っています<sup>2</sup>。ほかに選択肢がないならともかく、より良い選択肢がある以上、わざわざAdBlockやABPを使う必要はありません。uBlock Originに変えたことで不具合が出たという方は、ABPでデフォルト無効のEasyPrivacyかPeter Lowe’s Ad and tracking server listが原因の可能性が高いです。
+  **ダメです**。理由は３つあります。
 
-  2021年8月12日追記：ABPを開発しているeyeo社は、ついに[広告を提供する側にまわる](https://www.adexchanger.com/online-advertising/the-worlds-largest-ad-blocker-launches-a-dsp/)ようです。
+  1. 日本語フィルタが不在
 
-  2022年2月6日追記：AdBlockは2015年に何者かに[買収されました](https://it.srad.jp/story/15/10/03/0122240/)が、実はそれがABP開発元の[eyeo社であることが2021年に判明しました](https://omr.com/de/eyeo-adblock-plus-update/)。uBlock（Originでない方）は2018年にAdBlockに買収されているため、eyeo社はuBlockも買収していたことになります。
+  現在主流の広告ブロッカーはフィルタリストに書かれたルールを強制するためのプログラムであり、フィルタこそが心臓部です<sup>1</sup>。主要な日本語サイトの広告を大体除去するだけなら、100ほどのドメインをブロックするだけでもかなりの効果がありますが、一部の厄介なサイトに対応するには特殊な文法で書かれたフィルタが必要です。そして、<strong>各ブロッカーにはそれぞれ専用のフィルタ記法があり、それを無視して使うと十分な効果が得られません。</strong>執筆時点で、ABPは日本語サイト用のフィルタリストを用意していません<sup>2</sup>。AdBlockはABP Japanese filtersを用意していますが、すでに更新が停止しており、不具合の修正等は期待できません。ではもちフィルタや豆腐フィルタといった外部フィルタを購読すればよいかというと、これもうまく機能しません。これらのリストはuBlock Originを前提としていますが、ABPやAdBlockはuBlock Origin用の文法を解釈できないばかりか、そのような解釈不能ルールがあるとそのページ上で[ほかのルールまで無効にしてしまいます](https://github.com/uBlockOrigin/uBlock-issues/issues/1785#issuecomment-954813522)。
 
-  詳しい方向け補足：ABPがダメな理由としてよく「控えめな広告の許可」が挙げられますが、これはオプションから無効にすれば信用面を除いて問題になりません。もちろん信用は大事ですが、機能面の話をほとんど見かけないため、少し補足します。ABPではuBlock Originでいうprocedural cosmetic filtersとスクリプトレットをまとめてスニペットと呼んでいますが、ABPのスニペットは、hide-if-contains-image-hashのような、必要性がよくわからない非表示系に偏っています。一方で、uBlock Originのset.jsに相当するoverride-property-readなどは2020年8月にようやく実装される始末で、ブロックに役立つ機能は大きく後れをとっています。また、uBlock Originが、たとえほとんどのユーザーが気づかないレベルでもパフォーマンスに大変気を遣っているのに対し<sup>3</sup>、ABPは特定サイトのみにせよクライアントサイドで機械学習（TensorFlow）を走らせるなど、多少のパフォーマンス低下はやむを得ないと考えているように見えます。人間がカバーしきれない部分を機械学習で補う発想自体は悪くないと思いますが。
+  2. 機能面
+
+  日本語でABPとuBlock Originを比較する話になると、大体がパフォーマンスと後述の「控えめな広告」の話に終始しがちですが、ABPは純粋なブロック機能においてもuBlock Originに大きく後れを取っています。これはフィルター作者にとってこそ死活問題であり、主要な日本語フィルタがすべてuBlock Originを前提としているのは偶然ではありません。たとえばCSS挿入やリソースリダイレクト、また`nowoif`などの有用なスクリプトレットの多くが欠如していますし<sup>3</sup>、ドメインワイルドカードにいたってはすでにパッチがあるにもかかわらず採用されていません。これでは一部のアンチ広告ブロックに対して無力になりますが、ABPはそもそもアンチ広告ブロックには対処しない方針です。
+
+  3. 信頼面
+
+  これは個人的な価値観にもかかわるので軽く触れるにとどめますが、現在の広告ブロッカーはユーザーがアクセスする全URLをのぞける強大な権限を持っているため、信頼は大事です。ABPを提供しているeyeo社の主要な収入源は「控えめな広告」という[仕組み](https://easylist-downloads.adblockplus.org/exceptionrules.txt)によるもので、デフォルトで許可される広告の[フィルターリスト](https://easylist-downloads.adblockplus.org/exceptionrules.txt)に追加するかわりに、広告事業者からお金を受け取るものです。これは設定から無効にすることも可能です。一方で多角的な事業展開をしており、彼ら自身が[広告を提供](https://www.adexchanger.com/online-advertising/the-worlds-largest-ad-blocker-launches-a-dsp/)しだしたり、Android版Edgeに[組み込ませたり](https://forest.watch.impress.co.jp/docs/news/1129778.html)しています。AdBlockは2015年に「身元を明かしたくない」何者かに[買収されました](https://it.srad.jp/story/15/10/03/0122240/)が、実はそれがABP開発元の[eyeo社であることが2021年に判明しました](https://omr.com/de/eyeo-adblock-plus-update/)。当初は買収していないと[コメントしていた](https://www.theregister.com/2015/10/02/adblock_flogged_off_to_mystery_buyer/)ため、それは嘘だったことになります。uBlock（Originでない方）は2018年にAdBlockに買収されているため、eyeo社はuBlockも買収していたことになります。
+
+  注意点として、ABPはデフォルトでは広告のみをブロックするのに対し、uBlock Originはアクセス解析もブロックするため、これによる不具合に遭遇することがあります。アクセス解析をブロックしたくない方は、フィルターリストからuBlock filters - Privacy, EasyPrivacy, およびPeter Lowe's Ad and tracking server listのチェックを外してください。
  
   <sub>1: [Firefox版uBlock Origin公式ページ](https://addons.mozilla.org/ja/firefox/addon/ublock-origin/)：「この拡張機能は、あらかじめ設定されているフィルターのリストが無ければ意味を成しません。ですので、何かしらの形で貢献したいと考えることがあった時は、これらのリストを無料で懸命に更新し続けている方々を思い出してください。」、[uBlock Origin Github公式ページの一節](https://github.com/gorhill/uBlock/wiki/Why-don%27t-you-accept-donations%3F)："Have a thought for the maintainers of the various lists. These lists are everything. This can't be emphasized enough."、また、[AdGuardTeam/AdGuardFilters](https://github.com/AdguardTeam/AdguardFilters)（AdGuardのフィルタ専門リポジトリ）の副題："The place where ads are actually blocked"</sub>
 
-  <sub>2: ABPでは+jsや:styleといった文法が機能しないのが致命的です。これらはページにスクリプトや特定のCSSを挿入するもので、アンチ広告ブロックや迂回広告などに対処するうえで強力な武器になります。実はスクリプトについてはABPも対応しているのですが、ABP用の文法で書く必要があります。しかも、ABPは非対応の文法を無視するのではなく、[それと類似したフィルタを当該ページですべて無効にしてしまいます](https://github.com/uBlockOrigin/uBlock-issues/issues/1785#issuecomment-954813522)。</sub>
+  <sub>2: 内部情報によると、現在Manifest V3互換の日本用フィルタリストを模索しているようです。</sub>
 
-  <sub>3: uBlock Originのパフォーマンス追及は徹底しており、拡張機能だけでなくフィルタにも容赦なく改善を求めてきます。たとえばEasyListの[この変更](https://github.com/easylist/easylist/commit/eca8326d7ac0fd71d67b8264d13e91293376cf73)はuBlock Origin開発者の要求に基づくもので、彼がベンチマーク上のパフォーマンス劣化に気づいたことが発端となっています。</sub>
+  <sub>3: ABPではuBlock Originでいうprocedural cosmetic filtersとスクリプトレットをまとめてスニペットと呼んでいますが、ABPのスニペットは、`hide-if-contains-image-hash`のような非表示系に偏っています。一方で、uBlock Originの`set.js`に相当する`override-property-read`などは2020年8月にようやく実装される始末で、ブロックに役立つ機能は大きく後れをとっています。</sub>
 
 </details>
 
@@ -34,7 +42,7 @@
 
 <summary><strong>A2</strong></summary>
 
-  歴史的な経緯についてはほかに優れた記事（日本語ではたとえば[こちら](https://www.toyfish.blog/entry/2018/10/08/052056)）があるのでそちらに譲ります。現在はAdBlock（`getadblock.com`）のエンジンはAdblock Plusそのものであり、外装を付け替えただけです。AdBlockの開発者は広告ブロックコミュニティに一切かかわっておらず、他人のコードの流用とオリジナルのAdBlock開発者の威光で寄付を集めているにすぎません。小文字のAdblockについては知りません。
+  歴史的な経緯についてはほかに優れた記事（日本語ではたとえば[こちら](https://www.toyfish.blog/entry/2018/10/08/052056)）があるのでそちらに譲ります。現在はAdBlock（`getadblock.com`）のエンジンはAdblock Plusそのものであり、外装を付け替えただけです。A1で述べたように、AdBlockはABP運営もとに買収されているので当然のことかもしれません。小文字のAdblockについては知りません。
 
 </details>
 
@@ -44,9 +52,7 @@
 
 <summary><strong>A3</strong></summary>
 
-  2021年11月5日追記：Braveがカスタムフィルタの購読に[対応しました](https://github.com/brave/brave-browser/releases/tag/v1.31.87)。
-
-  [A1](https://github.com/Yuki2718/adblock/wiki/Japanese-FAQ#q1-adblock%E3%82%84adblock-plusabp%E3%81%A7%E3%81%AF%E3%83%80%E3%83%A1%E3%81%AA%E3%81%AE%E3%81%A7%E3%81%99%E3%81%8B)を参照していただきたいのですが、豆腐フィルタやもちフィルタが採用しているuBlock Origin文法に対応した組込みブロッカーは、PCでは私の知る限りBraveのみです。~~しかし、Braveは今のところカスタムフィルタの購読ができません~~（また、Rustの制約により一部の正規表現フィルタが機能しないなど、対応は不完全です）。Vivaldiはカスタムフィルタの購読ができますが、基本的な文法しかサポートしていません。Manifest V3問題から移行先にあげられることがありますが、2021年5月現在のVivaldiの実装ではむしろV3対応のブロック拡張のほうが自由度が高いです。いずれにせよ、もし広告ブロック拡張機能をご利用になるのであれば組込みのブロッカーは完全に無効にするべきです。
+  [A1](https://github.com/Yuki2718/adblock/wiki/Japanese-FAQ#q1-adblock%E3%82%84adblock-plusabp%E3%81%A7%E3%81%AF%E3%83%80%E3%83%A1%E3%81%AA%E3%81%AE%E3%81%A7%E3%81%99%E3%81%8B)を参照していただきたいのですが、豆腐フィルタやもちフィルタが採用しているuBlock Origin文法に対応した組込みブロッカーは、PCでは私の知る限りBraveのみです。（Rustの制約により一部の正規表現フィルタが機能しない、ドメインワイルドカードがまだ機能しないなど、対応は不完全です）。Vivaldiはカスタムフィルタの購読ができますが、基本的な文法しかサポートしていません。Manifest V3問題から移行先にあげられることがありますが、2021年5月現在のVivaldiの実装ではむしろV3対応のブロック拡張のほうが自由度が高いです。いずれにせよ、もし広告ブロック拡張機能を追加するのであれば組込みのブロッカーは完全に無効にし、併用は避けるべきです。
 
 </details>
 
@@ -88,7 +94,7 @@
 
 <summary><strong>A6</strong></summary>
 
-  [A5](https://github.com/Yuki2718/adblock/wiki/Japanese-FAQ#q1-adblock%E3%82%84adblock-plusabp%E3%81%A7%E3%81%AF%E3%83%80%E3%83%A1%E3%81%AA%E3%81%AE%E3%81%A7%E3%81%99%E3%81%8B)で述べたように、Nanoはいらないと思います。uBlock Originに戻したことでアンチ広告ブロックが出るようになったという人は十中八九、フィルタ選択を間違えていると疑われます。まず、uBlock filtersが有効なことを確認し、それからほかのフィルタについても見直してみてください。初心者の方はフィルタを追加する方向に動いてしまいがちですが、AdGuardへの報告ではむしろ過剰購読により惹起してしまっているケースが後を絶ちません。追加する前に、減らすか切り替えることをご検討ください。また、アンチ広告ブロックのテストページはuBlock filtersの対象外です<sup>9</sup>。テストページでブロッカーが検知されるからと言って、アンチ広告ブロック対策がされていないと早合点しないでください。それでもアンチ広告ブロックに遭遇してしまった場合<sup>10</sup>、[フィルタ作者に報告してください](https://www.reddit.com/r/firefox/comments/jbua53/nanoadblocker_nanodefender_is_malware_now/g8xrhct/)。フィルタで対処できないアンチ広告ブロックは知られておらず、サイト側がこちらの対策を監視していたちごっこにならない限りは必ず対処できます<sup>11</sup>。予防的な対処がしたいのであれば、一番簡単で効果的なのは「汎用非表示フィルターを無視する」にチェックを入れることです。ただし広告枠やテキスト広告、一部ポップアップが隠し切れなくなるなど副作用もあるため、中級者以上（ある程度自己対処できる方）向けです。どうしても標準のリストと日本用フィルタ以外にフィルタを追加したいのであれば、せいぜいAdGuard Baseくらいでしょう（uBlock Originの設定の、フィルターリスト ＞ 広告にあるものを使ってください）。まれにuBlock filters未対応のアンチ広告ブロックに対応している場合もあります。ただし、uBlock Originで使うとそれなりに不具合もあり、逆にアンチ広告ブロックを起動してしまうこともあります（[一例](https://forums.lanik.us/viewtopic.php?f=62&t=45330)。スクリプトレットの[干渉により起動する](https://github.com/AdguardTeam/AdguardFilters/commit/fbcf7f463f7486287781e6da8e750c0d2236c73d)ケースも[時々あります](https://github.com/AdguardTeam/AdguardFilters/commit/60467472ec69267d3a3117008299f6e83050d2c7)）。Fxxk Fxxkadblock（あえて伏字）は無駄が多く、作りもちょっと雑なためおすすめしませんし、uBlock filtersとBaseがあれば不要です<sup>12</sup>。Fanboy's problematic-sitesはA16で述べたFanboy's Enhanced Tracking Listのサブフィルタで、A16と同様の理由でおすすめしません。これらのフィルタで効果がある方は、もともとご利用のフィルタがアンチ広告ブロックのトリガーを引いてしまっている場合がほとんどです。一方、AdGuard AnnoyancesやuBlock filters - Annoyances、ついでにAdblock Warning Removal Listが対応するのはA5で述べたようにソフトアンチブロック、つまり邪魔にならないか×を押せば消せるようなものですので、悩む方は少ないと思います。とくにAdblock Warning Removal Listはロシア語のマニアックなサイトを見る人以外には無意味といってよく、一時、uBlock Originでブラックリスト指定されていたほどです。アンチ広告ブロックは個別対応ではきりがないため、雪フィルタにおいてはトリガーをできるだけ丁寧に迂回して個別対策の必要性を減らしています。ほかの日本用フィルタと併用されるとこうした努力が水泡に帰す可能性があるため、やめてください。
+  [A5](https://github.com/Yuki2718/adblock/wiki/Japanese-FAQ#q1-adblock%E3%82%84adblock-plusabp%E3%81%A7%E3%81%AF%E3%83%80%E3%83%A1%E3%81%AA%E3%81%AE%E3%81%A7%E3%81%99%E3%81%8B)で述べたように、Nanoはいらないと思います。uBlock Originに戻したことでアンチ広告ブロックが出るようになったという人は十中八九、フィルタ選択を間違えていると疑われます。まず、uBlock filtersが有効なことを確認し、それからほかのフィルタについても見直してみてください。初心者の方はフィルタを追加する方向に動いてしまいがちですが、AdGuardへの報告ではむしろ過剰購読により惹起してしまっているケースが後を絶ちません。追加する前に、減らすか切り替えることをご検討ください。また、アンチ広告ブロックのテストページはuBlock filtersの対象外です<sup>9</sup>。テストページでブロッカーが検知されるからと言って、アンチ広告ブロック対策がされていないと早合点しないでください。それでもアンチ広告ブロックに遭遇してしまった場合<sup>10</sup>、[フィルタ作者に報告してください](https://www.reddit.com/r/firefox/comments/jbua53/nanoadblocker_nanodefender_is_malware_now/g8xrhct/)。フィルタで対処できないアンチ広告ブロックは知られておらず、サイト側がこちらの対策を監視していたちごっこにならない限りは必ず対処できます<sup>11</sup>。予防的な対処がしたいのであれば、一番簡単で効果的なのは「汎用非表示フィルターを無視する」にチェックを入れることです。ただし広告枠やテキスト広告、一部ポップアップが隠し切れなくなるなど副作用もあるため、中級者以上（ある程度自己対処できる方）向けです。どうしても標準のリストと日本用フィルタ以外にフィルタを追加したいのであれば、せいぜいAdGuard Baseくらいでしょう（uBlock Originの設定の、フィルターリスト ＞ 広告にあるものを使ってください）。まれにuBlock filters未対応のアンチ広告ブロックに対応している場合もあります。ただし、uBlock Originで使うとそれなりに不具合もあり、逆にアンチ広告ブロックを起動してしまうこともあります（[一例](https://forums.lanik.us/viewtopic.php?f=62&t=45330)。スクリプトレットの[干渉により起動する](https://github.com/AdguardTeam/AdguardFilters/commit/fbcf7f463f7486287781e6da8e750c0d2236c73d)ケースも[時々あります](https://github.com/AdguardTeam/AdguardFilters/commit/60467472ec69267d3a3117008299f6e83050d2c7)）。Fxxk Fxxkadblock（あえて伏字）はA16と同様の理由に加え、不具合リスクの高いルールやパフォーマンス負荷の高いルールが多いためおすすめしませんし、uBlock filtersとBaseがあればまず不要です<sup>12</sup>。Fanboy's problematic-sitesはA16で述べたFanboy's Enhanced Tracking Listのサブフィルタで、A16と同様の理由でおすすめしません。これらのフィルタで効果がある方は、もともとご利用のフィルタがアンチ広告ブロックのトリガーを引いてしまっている場合がほとんどです。一方、AdGuard AnnoyancesやuBlock filters - Annoyances、ついでにAdblock Warning Removal Listが対応するのはA5で述べたようにソフトアンチブロック、つまり邪魔にならないか×を押せば消せるようなものですので、悩む方は少ないと思います。とくにAdblock Warning Removal Listはロシア語のマニアックなサイトを見る人以外には無意味といってよく、uBlock Originでブラックリスト指定されています。アンチ広告ブロックは個別対応ではきりがないため、雪フィルタにおいてはトリガーをできるだけ丁寧に迂回して個別対策の必要性を減らしています。ほかの日本用フィルタと併用されるとこうした努力が水泡に帰す可能性があるため、やめてください。
 
   <sub>9: 雪フィルタでも対象外としていましたが、初心者の混乱を避けるため対応してみました。</sub> 
 
@@ -96,7 +102,7 @@
 
   <sub>11: uAssetsでcan't fixとなっているものは、いたちごっこの結果、対策が副作用をはらむものとなってしまったものです。一方、迂回広告やポップアップ、迷惑要素の中にはフィルタで対処できないものもあります。</sub>
 
-  <sub>12: 同リストのソースのほとんどはuAssetsとAdGuardFiltersであり、uBlock filters, Base, または各言語用フィルタのいずれかで対処されます。しかしそれらと異なるフィルタ記法も多く、それらを購読している人には無駄になります。また、対象サイトの多くは頻繁に仕様を変えてくるのですが、同リストは廃れたルールを大量に含んでいます。古いスクリプトレットルールはパフォーマンスの損失だけでなく不具合の原因ともなります（最近の[例](https://twitter.com/inkuringu_ika/status/1356507884993925120)）。加えて、多くの汎用非表示用が無効にされており、「汎用非表示フィルターを無視する」同様、枠残りなどの原因ともなります。</sub>
+  <sub>12: 同リストのソースのほとんどはuAssetsとAdGuardFiltersであり、uBlock filters, Base, または各言語用フィルタのいずれかで対処されます。しかしそれらと異なるフィルタ記法も多く、それらを購読している人には無駄になります。また、対象サイトの多くは頻繁に仕様を変えてくるのですが、同リストは廃れたルールも大量に含んでいます。古いスクリプトレットルールはパフォーマンスの損失だけでなく不具合の原因ともなります（最近の[例](https://twitter.com/inkuringu_ika/status/1356507884993925120)）。加えて、多くの汎用非表示用が無効にされており、「汎用非表示フィルターを無視する」同様、枠残りなどの原因ともなります。「A16と同様の理由」の例としては`@@|http*:*/ima3.js|$script,xmlhttprequest`といるルールは確かに一部のアンチ広告ブロックに有効ですが、一方で一部の広告が素通りするようになります。</sub>
 
 </details>
 
@@ -132,11 +138,11 @@
 
 <summary><strong>A9</strong></summary>
 
-  [やめて](https://twitter.com/gorhill/status/1033706103782170625)[ください](https://twitter.com/gorhill/status/1296122090026946567)。1.で述べたブロッカーとフィルタの区別が理解できれば、無意味なことがわかるはずです<sup>15</sup>。しかもuBlock Originのリソースリダイレクトルールを[無効にしてしまい](https://www.reddit.com/r/firefox/comments/l7xetb/network_priority_for_firefoxs_enhanced_tracking/gl9rn9n/)、いたずらに不具合、アンチ広告ブロック、広告再挿入を引き起こしてしまいますし、`$ghide`や`$badfilter`も無駄にしてしまいます。ブロックを強化したり、アンチ広告ブロックを除去したりしたいのでしたら、するべきことはブロッカーの複数使用ではなく、適切なフィルタの選択です。中級者以上の方であれば、ブラウザの広告ブロック拡張機能にhostsファイルあるいはネットワーク全体のブロック（たとえばPi-hole, AdGuard Home, UnboundなどによるDNSブラックホール）を組み合わせるのもありですし、Androidならブラウザ広告をuBlock Originで、その他のアプリをAdGuradでという対処も有効ですが、不具合への対処といった点から初心者にはおすすめしづらいものがあります<sup>16</sup>。また、トラッキング対策のGhosteryやPrivacy Badgerなどを勧める人もいますが、これもほとんど意味がありません。[多くの論文](https://www.reddit.com/r/uBlockOrigin/comments/k6cezt/discussion_is_it_advisable_to_use_privacy_badger/gem3yds/)で、uBlock Origin（デフォルト設定）が最高レベルのトラッキング保護と高パフォーマンスを両立していることが実証されています。トラッキング対策を強化したいなら、やはりフィルタの選択が肝要です<sup>17</sup>。雪フィルタ単独でも日本のサイトにおいてはかなりのトラッカーをブロックしていますが、これにEasyPrivacyかAdGuard Tracking Protectionのどちらか（両方はほとんど無意味）を加えれば多くの人には十分です。これ以上を求めるなら、ブロッカーの併用などより[Medium mode](https://github.com/gorhill/uBlock/wiki/Blocking-mode:-medium-mode)といったデフォルト拒否の採用を考えるべきです。
+  [やめて](https://twitter.com/gorhill/status/1033706103782170625)[ください](https://twitter.com/gorhill/status/1296122090026946567)。1.で述べたブロッカーとフィルタの区別が理解できれば、無意味なことがわかるはずです<sup>15</sup>。しかもuBlock Originのリソースリダイレクトルールを[無効にしてしまい](https://www.reddit.com/r/firefox/comments/l7xetb/network_priority_for_firefoxs_enhanced_tracking/gl9rn9n/)、いたずらに不具合、アンチ広告ブロック、広告再挿入を引き起こしてしまいますし、`$ghide`や`$badfilter`も無駄にしてしまいます。ブロックを強化したり、アンチ広告ブロックを除去したりしたいのでしたら、するべきことはブロッカーの複数使用ではなく、適切なフィルタの選択です。中級者以上の方であれば、ブラウザの広告ブロック拡張機能にhostsファイルあるいはネットワーク全体のブロックを組み合わせるのもありですし（たとえばPi-hole, AdGuard Home, UnboundなどによるDNSブラックホール。リソースリダイレクトが利かなくなる場合があり、アンチ広告ブロックへの遭遇率が上がるため推奨はしません）、Androidならブラウザ広告をuBlock Originで、その他のアプリをAdGuradでという対処も有効ですが、不具合への対処といった点から初心者にはおすすめしづらいものがあります<sup>16</sup>。また、トラッキング対策のGhosteryやPrivacy Badgerなどを勧める人もいますが、これもほとんど意味がありません。[多くの論文](https://www.reddit.com/r/uBlockOrigin/comments/k6cezt/discussion_is_it_advisable_to_use_privacy_badger/gem3yds/)で、uBlock Origin（デフォルト設定）が最高レベルのトラッキング保護と高パフォーマンスを両立していることが実証されています。トラッキング対策を強化したいなら、やはりフィルタの選択が肝要です<sup>17</sup>。雪フィルタ単独でも日本のサイトにおいてはかなりのトラッカーをブロックしていますが、これにEasyPrivacyかAdGuard Tracking Protectionのどちらか（両方はほとんど無意味）を加えれば多くの人には十分です。これ以上を求めるなら、ブロッカーの併用などより[Medium mode](https://github.com/gorhill/uBlock/wiki/Blocking-mode:-medium-mode)といったデフォルト拒否の採用を考えるべきです。
 
   <sub>15: たとえばuBlock OriginにAdblock Plusを追加した場合、理論上追加されるブロック項目はuBlock内製フィルタとABP filtersの差分になります。ABP filtersは日本のサイトは一切扱っておらず、海外についてもフランス、ポーランド、ロシア、中国などいくつかの言語を除けばuBlock内製フィルタに遠く及びません。これらの言語は、uBlock Originが（Adblock Plusと異なり）地域用フィルタに高度な文法を利用可能なフィルタリストを採用しているため、内製フィルタで対応する必要がないものになります。なお、併用したブロッカーのカウンターやログに計上されるのはブロック漏れではありません。これはFirefoxのトラッキング防止や、註16でも述べますが条件次第ではブラウザ上のブロックとAdGuard for Android/Windowsを併用した場合にもあてはまります。</sub>
 
-  <sub>16: たまに、コンピュータのリソースを使わないからパブリックDNSでのブロックのほうが効率がよいと信じている人がいます。通信のフローを考えれば自明なはずですが、ブラウザ上でブロックすればそもそもDNSや広告サーバーへの通信自体が発生しないのに対し、パブリックDNSでのブロックはキャッシュがなければDNSの応答を待つ必要があります。ブラウザ組み込みのブロック機能を除けば、アプリケーション版AdGuardのみが、場合によりブラウザ拡張機能より先にブロックすることがありますが、これは一定のコストがかかる方法のため必ずしもパフォーマンス上ベターとはいえません。ただ、ブラウザ上でもブロックしている場合、[ブロック漏れにみえる]((https://www.reddit.com/r/uBlockOrigin/comments/kdz345/question_about_blocking/))おそれがあります。なお、Chromium拡張機能では[prefetchがブロックできず](https://www.reddit.com/r/uBlockOrigin/comments/lv47ac/dns_queries_can_be_seen_in_adguard_home_even_if/)、こちらはある意味本当の漏れですが、prefetchではハンドシェイクやTLSネゴシエーションまでしか行われないため、問題とみなすかは人によるでしょう。</sub>
+  <sub>16: たまに、コンピュータのリソースを使わないからパブリックDNSでのブロックのほうが処理が速いと信じている人がいます。通信のフローを考えれば自明なはずですが、ブラウザ上でブロックすればそもそもDNSや広告サーバーへの通信自体が発生しないのに対し、パブリックDNSでのブロックはキャッシュがなければDNSの応答を待つ必要があります。ブラウザ組み込みのブロック機能を除けば、アプリケーション版AdGuardのみが、場合によりブラウザ拡張機能より先にブロックすることがありますが、これは一定のコストがかかる方法のため必ずしもパフォーマンス上ベターとはいえません。ただ、ブラウザ上でもブロックしている場合、[ブロック漏れにみえる]((https://www.reddit.com/r/uBlockOrigin/comments/kdz345/question_about_blocking/))おそれがあります。なお、Chromium拡張機能では[prefetchがブロックできず](https://www.reddit.com/r/uBlockOrigin/comments/lv47ac/dns_queries_can_be_seen_in_adguard_home_even_if/)、こちらはある意味本当の漏れですが、prefetchではハンドシェイクやTLSネゴシエーションまでしか行われないため、問題とみなすかは人によるでしょう。</sub>
 
   <sub>17: トラッカーは目に見えないためブロックしてもしなくてもほとんどのユーザーは気づかず、一方でしばしば不具合の原因となるため、フィルタ作者にとってモチベーションが上がりにくい対象です。実際、公開されているABP形式日本用ブロックフィルタで、トラッカーを独自解析して他リストにないエントリーを追加し続けている/きたのは280blockerさんと当サイトくらいだと思います。</sub>
 
@@ -190,7 +196,7 @@
 
   uBlock Originの「要素をブロック」はフィルター作者のための補助ツールです。同機能で自動生成されたルールをたくさん作るのはおすすめしません。AdGuardの「このページの広告をブロックする」は補助ツールではありませんが同様です<sup>20</sup>。クラス名が変わる場合、まずはクラス名以外で使える属性がないか、開発者ツールで見てみるのがよいと思います。もしなければ、該当要素の先祖や子孫で安定した属性を持つものや、使えそうなテキストを含むものがないか探します。そうしたものがあれば（必ずと言っていいほどあります）、あとは[Procedural cosmetic filters](https://github.com/gorhill/uBlock/wiki/Procedural-cosmetic-filters)を使うだけです。初心者であれば`:has`, `:has-text`と`:upward`だけでも十分でしょう。
 
-  <sub>20: スライダーの選び方にもよりますが、YouTubeのような複雑なサイトで下手にフィルタを作ると、のちに[問題に見舞われるケース](https://www.reddit.com/r/uBlockOrigin/comments/mblje3/cosmetic_filters_breaking_youtube_comments/gs1k0az/)もあります。基本的に、要素をブロックによる自動生成フィルタは一時しのぎ程度に使っていただくのが無難かと思います。そのための[Element-zapper（要素抹消モード）](https://github.com/gorhill/uBlock/wiki/Element-zapper)もあります。
+  <sub>20: スライダーの選び方にもよりますが、YouTubeのような複雑なサイトで下手にフィルタを作ると、のちに[問題に見舞われるケース](https://www.reddit.com/r/uBlockOrigin/comments/mblje3/cosmetic_filters_breaking_youtube_comments/gs1k0az/)もあります。基本的に、要素をブロックは一時しのぎ程度に使っていただくのが無難かと思います。そのための[Element-zapper（要素抹消モード）](https://github.com/gorhill/uBlock/wiki/Element-zapper)もあります。
 
 </details>
 
@@ -205,7 +211,7 @@
   2. それが難しいときは、タイプオプションやドメイン指定によりできるだけ限定する
   3. フィルタ中に２つ以上のワイルドカードを使うのはなるべく避ける
 
-  効率的なフィルタは正しいフィルタの上に初めて成り立ちます。残念ながら、インターネット上に公開・共有されているフィルタには（ケアレスミスの範囲を超えて）間違ったものが少なくありません。たとえば、`||.example.com^`や`||*.example.com^`のようなフィルタは基本的に[間違い](https://www.wilderssecurity.com/threads/ublock-a-lean-and-fast-blocker.365273/page-207#post-2984667)です。これではドメインアンカーの意味がなく、誤爆の可能性が高まります。また、`/path/to/`が正規表現フィルタになってしまうことを理解していなさそうなもの、セパレータ`^`を「とにかくフィルタの最後につけるもの」と誤解しているようなケースも見受けられます。
+  効率的なフィルタは正しいフィルタの上に初めて成り立ちます。残念ながら、インターネット上に公開・共有されているフィルタには（ケアレスミスの範囲を超えて）間違ったものが少なくありません。たとえば、`||.example.com^`や`||*.example.com^`のようなフィルタはuBlock Originでは基本的に[間違い](https://www.wilderssecurity.com/threads/ublock-a-lean-and-fast-blocker.365273/page-207#post-2984667)です（AdGuardではiOSのために使う場合があるようです）。これではドメインアンカーの意味がなく、誤爆の可能性が高まります。また、`/path/to/`が正規表現フィルタになってしまうことを理解していなさそうなもの、セパレータ`^`を「とにかくフィルタの最後につけるもの」と誤解しているようなケースも見受けられます。
 
 </details>
 
@@ -255,11 +261,9 @@
 
 <summary><strong>A17</strong></summary>
 
-2021年7月5日追記：こなゆきフィルタは更新終了となりました。
+AdGuardでは組み込みのフィルタを使っていただくのが無難と思います。AdGuardはuBlock Origin文法の大部分をサポートしていることになっていますが、実際は仕様の違いにより効かなかったり、動作が異なったりすることもあり、そうした細かい仕様は[公式ドキュメント](https://kb.adguard.com/en/general/how-to-create-your-own-ad-filters)に必ずしも載っていません（みぞれフィルタではなるべくAdGuardとも互換性を保つよう配慮していますが、それでも仕様の違いによりAdGuardでの動作をあきらめたケースがいくつかあります）。当然ですが、AdGuardのフィルタはAdGuard上で完璧に動作します<sup>24</sup>。AdGuard Japanese/AdGuard日本語フィルタはかつて不評でしたが、多くの方々に報告によって、一昔前とは別物といっていいくらい精度が高くなっています。
 
-~~AdGuard for Windows/Macでは、AdGuard標準のフィルタリストに@hirorpt氏による[こなゆきフィルタ](https://github.com/hirorpt/filters#%E3%81%93%E3%81%AA%E3%82%86%E3%81%8D%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF-%E6%A8%99%E6%BA%96%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF1%E3%81%AE%E4%B8%8D%E5%85%B7%E5%90%88%E4%BF%AE%E6%AD%A3)を追加していただくのが最善でしょう。~~ ほかの日本用フィルタリストはuBlock Originでの使用を前提としています。AdGuardはuBlock Origin文法の大部分をサポートしていることになっていますが、実際は仕様の違いにより効かなかったり、動作が異なったりすることもあり、しかもそうした細かい仕様は[公式ドキュメント](https://kb.adguard.com/en/general/how-to-create-your-own-ad-filters)に必ずしも載っていません（みぞれフィルタではなるべくAdGuardとも互換性を保つよう配慮していますが、それでも仕様の違いによりAdGuardでの動作をあきらめたケースがいくつかあります）。当然ですが、AdGuardのフィルタはAdGuard上で完璧に動作します<sup>24</sup>。AdGuard Japanese/AdGuard日本語フィルタはかつて不評でしたが、多くの方々に報告によって、一昔前とは別物といっていいくらい精度が高くなっています。
-
-Vivaldiでは、著作権の問題からもちフィルタ、たまごフィルタが日本用に採用されましたが、これらもuBlock Originを前提としています（VivaldiがuBlock文法をサポートするつもりなら歓迎すべきことですが）。Vivaldiでデフォルト有効のEasyList等と併用した場合、かなりの無駄も発生します。少なくともEasyList系を維持するのであれば、PCでは[iOS用AdGuard日本語フィルタ](https://filters.adtidy.org/ios/filters/7.txt)に置き換えるのがよいかと思います。~~上述のこなゆきフィルタの併用も、ある程度は意味があると思います。~~ ただし、[A3](https://github.com/Yuki2718/adblock/wiki/Japanese-FAQ#q3-%E3%83%96%E3%83%A9%E3%82%A6%E3%82%B6%E7%B5%84%E8%BE%BC%E3%81%BF%E3%81%AE%E3%83%96%E3%83%AD%E3%83%83%E3%82%AB%E3%83%BC%E3%81%AF%E3%81%A9%E3%81%86%E3%81%A7%E3%81%99%E3%81%8B)で述べたように、現在Vivaldiのブロック機能は簡易的なものでPC用の本格的なブロッカーとは呼べません。一方で、Vivaldi上でuBlock Originを使うと固有のバグが多く、uBlock Origin開発者が[公式にはサポートしない](https://www.reddit.com/r/uBlockOrigin/comments/l2ik0b/excessive_ads_count_on_youtube_gets_really_heavy/gk8fxt4/)と宣言する事態になっています。
+Vivaldiでは、著作権の問題からもちフィルタ、たまごフィルタが日本用に採用されましたが、これらもuBlock Originを前提としています（VivaldiがuBlock文法をサポートするつもりなら歓迎すべきことですが）。Vivaldiでデフォルト有効のEasyList等と併用した場合、かなりの無駄も発生します。少なくともEasyList系を維持するのであれば、PCでは[iOS用AdGuard日本語フィルタ](https://filters.adtidy.org/ios/filters/7.txt)に置き換えるのがよいかと思います。ただし、[A3](https://github.com/Yuki2718/adblock/wiki/Japanese-FAQ#q3-%E3%83%96%E3%83%A9%E3%82%A6%E3%82%B6%E7%B5%84%E8%BE%BC%E3%81%BF%E3%81%AE%E3%83%96%E3%83%AD%E3%83%83%E3%82%AB%E3%83%BC%E3%81%AF%E3%81%A9%E3%81%86%E3%81%A7%E3%81%99%E3%81%8B)で述べたように、現在Vivaldiのブロック機能は簡易的なものでPC用の本格的なブロッカーとは呼べません。一方で、Vivaldi上でuBlock Originを使うと固有のバグが多く、uBlock Origin開発者が[公式にはサポートしない](https://www.reddit.com/r/uBlockOrigin/comments/l2ik0b/excessive_ads_count_on_youtube_gets_really_heavy/gk8fxt4/)と宣言する事態になっています。
 
 <sup>24: 逆に言うと、uBlock Originでは動作しなかったり、動作が異なったりするフィルタもあるほか、パフォーマンス面で最適とはいえないフィルタもあります。雪系フィルタではそれらの採用を見送ったり、置き換えたりして対処していますが、AdGuardのフィルタリストでも問題となるフィルタの割合はそう大きくはありません。とくにAdGuard Japaneseは当管理人が一部メンテナンスしていることもあり、そうしたフィルタの割合は小さいです。</sup>
 
@@ -336,7 +340,7 @@ Vivaldiでは、著作権の問題からもちフィルタ、たまごフィル�
   
   ![bab_var2](https://user-images.githubusercontent.com/58900598/116763631-06555900-aa59-11eb-94d0-e61209fecde3.png)
   
-  uBlock Originでは`hoge.com##+js(nosiif, visibility, 1000)`、AdGuardでは`hoge.com#%#//scriptlet("prevent-bab")`を追加してください。iOS版AdGuardでは、コンテンツブロッカーに`@@||hoge.com^$generichide`を追加してみてください（これだけではダメな場合もあります）。姉妹品にFuckAdBlockがありますが、日本のサイトでは最近ほぼみないため割愛します。
+  uBlock Originでは`hoge.com##+js(nosiif, visibility, 1000)`、AdGuardでは`hoge.com#%#//scriptlet("prevent-bab")`を追加してください。iOS版AdGuardでは、コンテンツブロッカーに`@@||hoge.com^$generichide`を追加してみてください（これだけではダメな場合もあります）。
 
   3. Google Funding Choice Anti-adblockの場合
   
@@ -354,17 +358,8 @@ Vivaldiでは、著作権の問題からもちフィルタ、たまごフィル�
 
   ![deblocker_var2](https://user-images.githubusercontent.com/58900598/128063547-13de4703-bcaa-4cac-9824-da7afc18d230.png)
   
-  uBlock Originの場合は`hoge.com##+js(aeld, DOMContentLoaded, adsBlocked)`を追加してみてください。AdGuardでは以下を追加してみてください。
-  ```
-  hoge.com#%#//scriptlet("prevent-addEventListener", "DOMContentLoaded", "adsBlocked")
-  ||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$script,xmlhttprequest,redirect=googlesyndication-adsbygoogle,domain=hoge.com
-  ||googleads.g.doubleclick.net/pagead/id$script,xmlhttprequest,redirect=nooptext,domain=hoge.com
-  ```
-  iOS版AdGuardでは、コンテンツブロッカーに以下を追加したうえで、DNSフィルタリングを一時無効にするか、`pagead2.googlesyndication.com`と`googleads.g.doubleclick.net`をホワイトリストに追加してください。AdGuard DNSなど広告ブロック機能のついたDNSサーバーを使っている場合は、一時ほかのDNSにする必要もあります。
-  ```
-  @@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$domain=hoge.com
-  @@||googleads.g.doubleclick.net/pagead/id$domain=hoge.com
-  ```
+  uBlock Originの場合は`hoge.com##+js(aeld, DOMContentLoaded, adsBlocked)`を追加してみてください。AdGuardでは`hoge.com#%#//scriptlet("prevent-addEventListener", "DOMContentLoaded", "adsBlocked")`を追加してみてください。
+   iOS版AdGuardでは、コンテンツブロッカーに`@@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$domain=hoge.com`を追加したうえで、DNSフィルタリングを一時無効にするか、`pagead2.googlesyndication.com`をホワイトリストに追加してください。AdGuard DNSなど広告ブロック機能のついたDNSサーバーを使っている場合は、一時ほかのDNSにする必要もあります。
 
   5. AdBlock Notifyの場合
 
@@ -410,7 +405,7 @@ Vivaldiでは、著作権の問題からもちフィルタ、たまごフィル�
   
   ![ai_front_var2](https://user-images.githubusercontent.com/58900598/129487895-04fb7607-13cd-409f-9174-ae73bd23e9b0.png)
   
-  uBlock Originでは`hoge.com##+js(aost, String.prototype.charCodeAt, ai_)`、AdGuardでは`hoge.com#%#//scriptlet("abort-on-property-read", "ai_wait_for_jquery")`を追加してください。iOS版AdGuardでは、コンテンツブロッカーに以下を追加したうえで、DNSフィルタリングを一時無効にしてください。
+  uBlock Originでは`hoge.com##+js(aopr, b2a)`、AdGuardでは`hoge.com#%#//scriptlet("abort-on-property-read", "ai_wait_for_jquery")`を追加してください。iOS版AdGuardでは、コンテンツブロッカーに以下を追加したうえで、DNSフィルタリングを一時無効にしてください。
   ```
   @@||hoge.com^generichide
   @@/wp-content/plugins/ad-inserter/*$domain=hoge.com
@@ -449,7 +444,7 @@ Vivaldiでは、著作権の問題からもちフィルタ、たまごフィル�
 
 <summary><strong>A22</strong></summary>
 
-[みぞれフィルタ](https://github.com/Yuki2718/adblock/blob/master/japanese/README-JP.md#yukis-ublock-japanese-filters---annoyances-%E3%81%BF%E3%81%9E%E3%82%8C%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF)を購読するか、またはみぞれのTwitter用フィルターだけコピーしてマイフィルター/ユーザールールに貼りつけてください。これらはパフォーマンス面で最適化されており、既知の不具合に対応済みでTwitterの変更にも追随しています。「要素をブロック」（の自動生成ルール）/「このページの広告をブロックする」で消しても長持ちしませんし、そもそもTwitterのような複雑なページで使うものではありません。なお、iOSで消すのは難しいでしょう。
+[みぞれフィルタ](https://github.com/Yuki2718/adblock/blob/master/japanese/README-JP.md#yukis-ublock-japanese-filters---annoyances-%E3%81%BF%E3%81%9E%E3%82%8C%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF)を購読するか、またはみぞれのTwitter用フィルターだけコピーしてマイフィルター/ユーザールールに貼りつけてください。これらはパフォーマンス面で最適化されており、既知の不具合に対応済みでTwitterの変更にも追随しています。「要素をブロック」（の自動生成ルール）/「このページの広告をブロックする」で消しても長持ちしませんし、そもそもTwitterのような複雑なページで使うものではありません。なお、iOS14以下で消すのは難しいでしょう。
 
 </details>
 
@@ -481,7 +476,7 @@ Vivaldiでは、著作権の問題からもちフィルタ、たまごフィル�
  
   はい、かなりの程度ブロックされます。一部メディアが騒ぎ立てたため、CNAMEトラッカーをなにか特別なもののように思っている人がいるようですが、実際はEasyPrivacyなどは以前からとくに区別せずブロックしていました。日本では豆腐さんもgenieesspvのCNAMEトラッカーを以前よりブロックされています。Eulerianが少し厄介だったのはCNAMEの利用そのものではなく、CNAMEとランダムにみえるサブドメインの組合せでした<sup>26</sup>。多くのCNAMEトラッカーは、たとえば`smetrics`といった、決まったサブドメインを使います。そしてなにも`||smetrics.`のようなルールを使わずとも、一般ルールで大部分ブロックできます。なお、ファーストパーティートラッカーという呼称が使われることもありますが、CNAMEトラッカーには純粋なサードパーティーのものも少なくないですし、一部メディアが書いたような「ファーストパーティーだとブロックしにくい」などということもありません<sup>27</sup>。
 
-  <sub>26: ランダムドメインの利用もなんら新しいものではなく、PopAdsなどで以前より使われています。Eulerian同様、正規表現でブロックできます。</sub>
+  <sub>27: ランダムドメインの利用もなんら新しいものではなく、PopAdsなどで以前より使われています。Eulerian同様、正規表現でブロックできます。</sub>
 
   <sub>27: CNAMEトラッカーが騒ぎになったときからAレコードやAAAAレコードの利用が予測されていましたが、実際に2020年よりGoogleが[サーバーサイドタギング](https://developers.google.com/tag-manager/serverside?hl=ja)として提供しています。uBlock Originもこれに対応するため[strict3p](https://github.com/gorhill/uBlock/commit/bde3164eb445a4e74acca303ec9fa07f82ba1b1c)オプションを追加しました。このように、ブロッカーの迂回やその他"user hostile"な機能に真っ先に対応し続けているのもuBlock Originが信用されている理由の一つでしょう。</sub>
 
@@ -559,6 +554,8 @@ Vivaldiでは、著作権の問題からもちフィルタ、たまごフィル�
 
   - [uBlock Origin フィルター覚書（書き方・サンプル）- バグ取りの日々](https://www.bugbugnow.net/2021/09/ublock-filter.html)：uBlock Originのほぼ最新の文法がコンパクトにまとまっています。
 
+  - [uBlock Origin - Firefox更新情報 Wiki*](https://wikiwiki.jp/firefox/Ext/view/uBlock%20Origin)：uBlock Originのほぼ最新の文法に加え、その他有用な情報がコンパクトにまとまっています。
+
   - [Pokapokaサイト ブロックフィルタの書き方（入門）](https://eeii0a5l.github.io/mochifilter_homepage/filterwriting/filterwriting.html)：もちフィルタ管理者様によるもので、上記ブログでは難しすぎる人向けです。ほかにも役立つ記事を書かれています。
 
   - [280blocker | iPhoneの広告ブロック](https://280blocker.net/)：280blockerさんのサイトです。参考になる記事が多くあります。また、Twitterでは広告ブロックにまつわる社会的なツイートを多くなされています。
@@ -571,6 +568,8 @@ Vivaldiでは、著作権の問題からもちフィルタ、たまごフィル�
 
 <summary><strong>A31</strong></summary>
 
+  2022年2月25日追記：ここのところ数名のユーザーにより処理能力をはるかに上回る大量の報告が送られたため、段階的に対策が取られています。その巻き添えで重要なIssueが閉じられてしまうこともあるかもしれません。
+  
   いろいろな理由が考えられます。AdguardFiltersで対処できるのはフィルタの問題だけですが、実際にはそれ以外の問題も多く報告されます。初心者の方にはその区別がつきにくいのは承知していますが、報告前にひと手間かけていただけるとこちらとしては助かります。
 
   - もっとも多いのは問題が再現できないケースです。再現のための手順を書いていただくのはもちろん、できましたらAdGuardの標準的な設定で、問題が確実に発生するか確認していただけると助かります。フィルターリストの過剰購読による不具合やアンチ広告ブロックはしばしば再現できず（購読数があまりに多い場合、こちらも環境再現をあきらめます）、できたとしてもせいぜい問題のリストの作者に修正を依頼するくらいしかこちらにはできません。iOSの場合はバグも多く、TUNNEL MODEをFull-Tunnelにすることで解決することもあります。もっと多いのはSafariのコンテンツブロッカーのバグで、コンテンツブロッカーを一度すべて無効にしてから再度有効にし、Safariを再起動してからフィルタの更新をかけてください。
