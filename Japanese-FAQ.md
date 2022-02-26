@@ -1,6 +1,6 @@
 ## 広告ブロック FAQ
 
-最終更新：2022/02/25
+最終更新：2022/02/27
 
 内容は各項目執筆時点のものですのでご了承ください。脚注は少し詳しい方向けです。
 
@@ -20,11 +20,11 @@
 
   2. 機能面
 
-  日本語でABPとuBlock Originを比較する話になると、大体がパフォーマンスと後述の「控えめな広告」の話に終始しがちですが、ABPは純粋なブロック機能においてもuBlock Originに大きく後れを取っています。これはフィルター作者にとってこそ死活問題であり、主要な日本語フィルタがすべてuBlock Originを前提としているのは偶然ではありません。たとえばCSS挿入やリソースリダイレクト、また`nowoif`などの有用なスクリプトレットの多くが欠如していますし<sup>3</sup>、ドメインワイルドカードにいたってはすでにパッチがあるにもかかわらず採用されていません。これでは一部のアンチ広告ブロックに対して無力になりますが、ABPはそもそもアンチ広告ブロックには対処しない方針です。
+  日本語でABPとuBlock Originを比較する話になると、大体がパフォーマンスと後述の「控えめな広告」に終始しがちですが、ABPは純粋なブロック機能においてもuBlock Originに大きく後れを取っています。これはフィルター作者にとってこそ死活問題であり、主要な日本語フィルタがすべてuBlock Originを前提としているのは偶然ではありません。たとえばCSS挿入やリソースリダイレクト、また`nowoif`などの有用なスクリプトレットの多くが欠如していますし<sup>3</sup>、ドメインワイルドカードにいたってはすでにパッチがあるにもかかわらず採用されていません。これでは一部のアンチ広告ブロックに対して無力になりますが、ABPはそもそもアンチ広告ブロックには対処しない方針です。
 
   3. 信頼面
 
-  これは個人的な価値観にもかかわるので軽く触れるにとどめますが、現在の広告ブロッカーはユーザーがアクセスする全URLをのぞける強大な権限を持っているため、信頼は大事です。ABPを提供しているeyeo社の主要な収入源は「控えめな広告」という[仕組み](https://easylist-downloads.adblockplus.org/exceptionrules.txt)によるもので、デフォルトで許可される広告の[フィルターリスト](https://easylist-downloads.adblockplus.org/exceptionrules.txt)に追加するかわりに、広告事業者からお金を受け取るものです。これは設定から無効にすることも可能です。一方で多角的な事業展開をしており、彼ら自身が[広告を提供](https://www.adexchanger.com/online-advertising/the-worlds-largest-ad-blocker-launches-a-dsp/)しだしたり、Android版Edgeに[組み込ませたり](https://forest.watch.impress.co.jp/docs/news/1129778.html)しています。AdBlockは2015年に「身元を明かしたくない」何者かに[買収されました](https://it.srad.jp/story/15/10/03/0122240/)が、実はそれがABP開発元の[eyeo社であることが2021年に判明しました](https://omr.com/de/eyeo-adblock-plus-update/)。当初は買収していないと[コメントしていた](https://www.theregister.com/2015/10/02/adblock_flogged_off_to_mystery_buyer/)ため、それは嘘だったことになります。uBlock（Originでない方）は2018年にAdBlockに買収されているため、eyeo社はuBlockも買収していたことになります。
+  これは個人的な価値観にもかかわるので軽く触れるにとどめますが、現在の広告ブロッカーはユーザーがアクセスする全URLをのぞける強大な権限を持っているため、信頼は大事です。ABPを提供しているeyeo社の主要な収入源は「控えめな広告」という[仕組み](https://easylist-downloads.adblockplus.org/exceptionrules.txt)によるもので、デフォルトで許可される広告の[リスト](https://easylist-downloads.adblockplus.org/exceptionrules.txt)に追加するかわりに、広告事業者からお金を受け取るものです。この許可は設定から無効にすることも可能です。一方で多角的な事業展開をしており、彼ら自身が[広告を提供](https://www.adexchanger.com/online-advertising/the-worlds-largest-ad-blocker-launches-a-dsp/)しだしたり、Android版Edgeに[組み込ませたり](https://forest.watch.impress.co.jp/docs/news/1129778.html)しています。AdBlockは2015年に「身元を明かしたくない」何者かに[買収されました](https://it.srad.jp/story/15/10/03/0122240/)が、実はそれがABP開発元の[eyeo社であることが2021年に判明しました](https://omr.com/de/eyeo-adblock-plus-update/)。当初は買収していないと[コメントしていた](https://www.theregister.com/2015/10/02/adblock_flogged_off_to_mystery_buyer/)ため、それは嘘だったことになります。uBlock（Originでない方）は2018年にAdBlockに買収されているため、eyeo社はuBlockも買収していたということです。
 
   注意点として、ABPはデフォルトでは広告のみをブロックするのに対し、uBlock Originはアクセス解析もブロックするため、これによる不具合に遭遇することがあります。アクセス解析をブロックしたくない方は、フィルターリストからuBlock filters - Privacy, EasyPrivacy, およびPeter Lowe's Ad and tracking server listのチェックを外してください。
  
@@ -32,7 +32,7 @@
 
   <sub>2: 内部情報によると、現在Manifest V3互換の日本用フィルタリストを模索しているようです。</sub>
 
-  <sub>3: ABPではuBlock Originでいうprocedural cosmetic filtersとスクリプトレットをまとめてスニペットと呼んでいますが、ABPのスニペットは、`hide-if-contains-image-hash`のような非表示系に偏っています。一方で、uBlock Originの`set.js`に相当する`override-property-read`などは2020年8月にようやく実装される始末で、ブロックに役立つ機能は大きく後れをとっています。</sub>
+  <sub>3: ABPではuBlock Originでいうprocedural cosmetic filtersとスクリプトレットをまとめてスニペットと呼んでいますが、ABPのスニペットは、`hide-if-contains-image-hash`のような非表示系に偏っています。一方で、uBlock Originの`set.js`に相当する`override-property-read`などはYoutube広告対策に必須となった2020年8月になってようやく実装される始末です。</sub>
 
 </details>
 
@@ -42,7 +42,7 @@
 
 <summary><strong>A2</strong></summary>
 
-  歴史的な経緯についてはほかに優れた記事（日本語ではたとえば[こちら](https://www.toyfish.blog/entry/2018/10/08/052056)）があるのでそちらに譲ります。現在はAdBlock（`getadblock.com`）のエンジンはAdblock Plusそのものであり、外装を付け替えただけです。A1で述べたように、AdBlockはABP運営元に買収されているので当然のことかもしれません。小文字のAdblockについては知りません。
+  歴史的な経緯についてはほかに優れた記事（日本語ではたとえば[こちら](https://www.toyfish.blog/entry/2018/10/08/052056)）があるのでそちらに譲ります。現在はAdBlock（`getadblock.com`）のエンジンはAdblock Plusそのものであり、外装を付け替えただけです。A1で述べたように、AdBlockはABP運営元に買収されているので当然かもしれません。小文字のAdblockについては知りません。
 
 </details>
 
@@ -102,7 +102,7 @@
 
   <sub>11: uAssetsでcan't fixとなっているものは、いたちごっこの結果、対策が副作用をはらむものとなってしまったものです。一方、迂回広告やポップアップ、迷惑要素の中にはフィルタで対処できないものもあります。</sub>
 
-  <sub>12: 同リストのソースのほとんどはuAssetsとAdGuardFiltersであり、uBlock filters, Base, または各言語用フィルタのいずれかで対処されます。しかしそれらと異なるフィルタ記法も多く、それらを購読している人には無駄になります。また、対象サイトの多くは頻繁に仕様を変えてくるのですが、同リストは廃れたルールも大量に含んでいます。古いスクリプトレットルールはパフォーマンスの損失だけでなく不具合の原因ともなります（最近の[例](https://twitter.com/inkuringu_ika/status/1356507884993925120)）。加えて、多くの汎用非表示用が無効にされており、「汎用非表示フィルターを無視する」同様、枠残りなどの原因ともなります。「A16と同様の理由」の例としては`@@|http*:*/ima3.js|$script,xmlhttprequest`といるルールは確かに一部のアンチ広告ブロックに有効ですが、一方で一部の広告が素通りするようになります。</sub>
+  <sub>12: 同リストのソースのほとんどはuAssetsとAdGuardFiltersであり、uBlock filters, Base, または各言語用フィルタのいずれかで対処されます。しかしそれらと異なるフィルタ記法も多く、それらを購読している人には無駄になります。また、対象サイトの多くは頻繁に仕様を変えてくるのですが、同リストは廃れたルールも大量に含んでいます。古いスクリプトレットルールはパフォーマンスの損失だけでなく不具合の原因ともなります（最近の[例](https://twitter.com/inkuringu_ika/status/1356507884993925120)）。加えて、多くの汎用非表示用が無効にされており、「汎用非表示フィルターを無視する」同様、枠残りなどの原因ともなります。「A16と同様の理由」の例としては`@@|http*:*/ima3.js|$script,xmlhttprequest`というルールは確かに一部のアンチ広告ブロックに有効ですが、一方で一部の広告が素通りするようになります。</sub>
 
 </details>
 
