@@ -30,7 +30,7 @@
  
   <sub>1: [Firefox版uBlock Origin公式ページ](https://addons.mozilla.org/ja/firefox/addon/ublock-origin/)：「この拡張機能は、あらかじめ設定されているフィルターのリストが無ければ意味を成しません。ですので、何かしらの形で貢献したいと考えることがあった時は、これらのリストを無料で懸命に更新し続けている方々を思い出してください。」、[uBlock Origin Github公式ページの一節](https://github.com/gorhill/uBlock/wiki/Why-don%27t-you-accept-donations%3F)："Have a thought for the maintainers of the various lists. These lists are everything. This can't be emphasized enough."、また、[AdGuardTeam/AdGuardFilters](https://github.com/AdguardTeam/AdguardFilters)（AdGuardのフィルタ専門リポジトリ）の副題："The place where ads are actually blocked"</sub>
 
-  <sub>2: 現在、ChromiumManifest V3互換の日本用フィルタリストを模索しているそうです。当管理人もABP用リストの提供を打診されていますが、お断りしてAdGuard日本語フィルタを検討してもらっています。</sub>
+  <sub>2: ABPはChromium Manifest V3互換の日本用フィルタリストを模索していましたが、eyeoのフィルター作者が自作する可能性が濃厚になっています。</sub>
 
   <sub>3: ABPではuBlock Originでいうprocedural cosmetic filtersとスクリプトレットをまとめてスニペットと呼んでいますが、ABPのスニペットは、`hide-if-contains-image-hash`のような非表示系に偏っています。一方で、uBlock Originの`set.js`に相当する`override-property-read`などはYoutube広告対策に必須となった2020年8月になってようやく実装される始末です。</sub>
 
@@ -315,15 +315,15 @@
 
   1. フィルターの干渉により不具合が起きたり、アンチ広告ブロックを起動してしまったりすることがある
 
-  多いのはスクリプトレットやリダイレクトリソース同士の干渉です。これらは頻繁に起こるわけではありませんが、珍しいというほどでもありません。A6で述べた例などは運よく管理人が気づき、なおかつ影響が大きく確実に発生するため対応いたしましたが、気づかれていないケースもあるでしょうし、私も「同じプロパティを異なるスクリプトレットでターゲットした結果、スクリプトレットが効かないことがある」程度のものはあまり対応いたしません。このような干渉はBaseだけでなくスクリプトレットやリダイレクトリソースを使うすべてのフィルターリストに起こりうるため、それらの構文を含むリストを購読するときは注意が必要です。実際、組込みの地域・言語用リストのうちフランス語や中国語はAdGuardのリストに置き換えられたのにドイツ語はEasyList Germanyのままですが、その理由はuBlock filtersがすでにドイツ語サイトのルールを多く含み、干渉が懸念されるからです。
+  多いのはスクリプトレットやリダイレクトリソース同士の干渉です。これらは頻繁に起こるわけではありませんが、珍しいというほどでもありません。A6で述べた例などは運よく管理人が気づき、なおかつ影響が大きく確実に発生するため対応いたしましたが、気づかれていないケースもあるでしょう。このような干渉はBaseだけでなくスクリプトレットやリダイレクトリソースを使うすべてのフィルターリストに起こりうるため、それらの構文を含むリストを購読するときは注意が必要です。実際、組込みの地域・言語用リストのうちフランス語や中国語はAdGuardのリストに置き換えられたのにドイツ語はEasyList Germanyのままですが、その理由はuBlock filtersがすでにドイツ語サイトのルールを多く含み、干渉が懸念されるからです。
 
   2. 前提条件の違いにより不具合が起きることがある
 
-  たとえばCNAME uncloakingが考慮されていないため、Firefox上で大きな破損が広範に[起きた](https://github.com/AdguardTeam/AdguardFilters/issues/92927)こともあります。実はほかにもCNAME由来の破損をいくつか把握していますが、対応を後回しにしてしまっています。
+  たとえばCNAME uncloakingが考慮されていないため、Firefox上で大きな破損が広範に[起きた](https://github.com/AdguardTeam/AdguardFilters/issues/92927)こともあります。ほかにもCNAME由来の破損をいくつか把握していますが、対応を後回しにしてしまっています。
 
   3. 一部の古いルールが乱暴
 
-  たとえば`##.top-banners`というルールは、深刻ではないにせよいくつもの誤爆を引き起こしており（[例](https://github.com/AdguardTeam/AdguardFilters/commit/3e1d2a7ef5ecdaeb47340890f7d2ad35c958d308)）、機会があれば削除を提案しようと思っています。__htas用とコメントされているルールも、ドメイン指定されていながらいくつかの動画を破損しており、一件は例外で対応しましたが、PRを開くか多数の報告が来るまでは根本的に対処されなさそうです。
+  たとえば`##.top-banners`というルールは、深刻ではないにせよいくつもの誤爆を引き起こしており（[例](https://github.com/AdguardTeam/AdguardFilters/commit/3e1d2a7ef5ecdaeb47340890f7d2ad35c958d308)）、機会があれば削除を提案しようと思っています。~~__htas用とコメントされているルールも、ドメイン指定されていながらいくつかの動画を破損しており、一件は例外で対応しましたが、PRを開くか多数の報告が来るまでは根本的に対処されなさそうです~~ （現在修正検討中）。
 
   4. uBlock Originにとって最適でないルールが多い
 
@@ -342,9 +342,9 @@
 
 <summary><strong>A20</strong></summary>
 
-AdGuardでは組み込みのフィルタを使っていただくのが無難と思います。AdGuardはuBlock Origin文法の大部分をサポートしていることになっていますが、実際は仕様の違いにより効かなかったり、動作が異なったりすることもあり、そうした細かい仕様は[公式ドキュメント](https://kb.adguard.com/en/general/how-to-create-your-own-ad-filters)に必ずしも載っていません（みぞれフィルタではなるべくAdGuardとも互換性を保つよう配慮していますが、それでも仕様の違いによりAdGuardでの動作をあきらめたケースがいくつかあります）。当然ですが、AdGuardのフィルタはAdGuard上で完璧に動作します<sup>25</sup>。AdGuard Japanese/AdGuard日本語フィルタはかつて不評でしたが、多くの方々の報告によって、一昔前とは別物といっていいくらい精度が高くなっています。
+AdGuardでは組み込みのフィルタを使っていただくのが無難と思います。AdGuardはuBlock Origin文法の大部分をサポートしていることになっていますが、実際は仕様の違いにより効かなかったり、動作が異なったりすることもあり、そうした細かい仕様は[公式ドキュメント](https://kb.adguard.com/en/general/how-to-create-your-own-ad-filters)に必ずしも載っていません（みぞれフィルタではなるべくAdGuardとも互換性を保つよう配慮していますが、それでも仕様の違いによりAdGuardでの動作をあきらめたケースがいくつかあります）。当然ですが、AdGuardのフィルタはAdGuard上で完璧に動作します<sup>25</sup>。AdGuard Japanese/日本語フィルタはかつて不評でしたが、今では昔と別物といっていいくらい精度が高くなっています。
 
-Braveも基本的には組み込みのフィルタでよいと思いますが（A3も参照）、モバイルでご利用の場合は`chrome://adblock`から[AdGuard Mobile Ads filter](https://filters.adtidy.org/extension/ublock/filters/11.txt)の追加を強くおすすめいたします（モバイルではデフォルトで有効にすべきと思いますが、残念ながら[リジェクトされています](https://github.com/brave/adblock-lists/issues/391)）。ちなみに`chrome://adblock`には`フィルターを設定し過ぎるとパフォーマンスが悪化します`と書かれていますが、現在のBraveはuBlock Originのアルゴリズムを採用しているためフィルターの数がパフォーマンスに影響することはありません（参考：[Brave自身の記事](https://brave.com/improved-ad-blocker-performance/)）
+Braveも基本的には組み込みのフィルタでよいと思いますが（A3も参照）、モバイルでご利用の場合は`chrome://adblock`から[AdGuard Mobile Ads filter](https://filters.adtidy.org/extension/ublock/filters/11.txt)の追加を強くおすすめいたします（モバイルではデフォルトで有効にすべきと思いますが、[リジェクトされています](https://github.com/brave/adblock-lists/issues/391)）。ちなみに`chrome://adblock`には`フィルターを設定し過ぎるとパフォーマンスが悪化します`と書かれていますが、現在のBraveはuBlock Originのアルゴリズムを採用しているためフィルターの数がパフォーマンスに影響することはありません（参考：[Brave自身の記事](https://brave.com/improved-ad-blocker-performance/)）
 
 Vivaldiでは、著作権の問題からもちフィルタ、たまごフィルタが日本用に採用されましたが、これらもuBlock Originを前提としています（VivaldiがuBlock文法をサポートするつもりなら歓迎すべきことですが）。Vivaldiでデフォルト有効のEasyList等と併用した場合、かなりの無駄も発生します。少なくともEasyList系を維持するのであれば、PCでは[iOS用AdGuard日本語フィルタ](https://filters.adtidy.org/ios/filters/7.txt)に置き換えるのがよいかと思います。ただし、[A3](https://github.com/Yuki2718/adblock/wiki/Japanese-FAQ#q3-%E3%83%96%E3%83%A9%E3%82%A6%E3%82%B6%E7%B5%84%E8%BE%BC%E3%81%BF%E3%81%AE%E3%83%96%E3%83%AD%E3%83%83%E3%82%AB%E3%83%BC%E3%81%AF%E3%81%A9%E3%81%86%E3%81%A7%E3%81%99%E3%81%8B)で述べたように、現在Vivaldiのブロック機能は簡易的なものでPC用の本格的なブロッカーとは呼べません。一方で、Vivaldi上でuBlock Originを使うと固有のバグが多く、uBlock Origin開発者が[公式にはサポートしない](https://www.reddit.com/r/uBlockOrigin/comments/l2ik0b/excessive_ads_count_on_youtube_gets_really_heavy/gk8fxt4/)と宣言する事態になっています。
 
