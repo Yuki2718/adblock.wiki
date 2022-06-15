@@ -1,6 +1,6 @@
 ## 広告ブロック FAQ
 
-最終更新：2022/05/30
+最終更新：2022/06/16
 
 内容は各項目執筆時点のものですのでご了承ください。脚注は詳しい方向けです。
 
@@ -443,8 +443,13 @@ Vivaldiでは、著作権の問題からもちフィルタ、たまごフィル�
 
   ![deblocker_var2](https://user-images.githubusercontent.com/58900598/128063547-13de4703-bcaa-4cac-9824-da7afc18d230.png)
   
-  uBlock Originの場合は`hoge.com##+js(aeld, DOMContentLoaded, adsBlocked)`を追加してみてください。AdGuardでは`hoge.com#%#//scriptlet("prevent-addEventListener", "DOMContentLoaded", "adsBlocked")`を追加してみてください。
-   iOS版AdGuardでは、コンテンツブロッカーに`@@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$domain=hoge.com`を追加したうえで、DNSフィルタリングを一時無効にするか、`pagead2.googlesyndication.com`をホワイトリストに追加してください。AdGuard DNSなど広告ブロック機能のついたDNSサーバーを使っている場合は、一時ほかのDNSにする必要もあります。
+  uBlock Originの場合は`hoge.com##+js(aeld, DOMContentLoaded, adsBlocked)`を追加してみてください。`hoge.com##+js(nostif, show)`に切り替えてみてください。AdGuardでは`hoge.com#%#//scriptlet("prevent-addEventListener", "DOMContentLoaded", "adsBlocked")`を追加してみてください。ダメな場合は`hoge.com#%#//scriptlet("prevent-setTimeout", "showModal()")`に切り替えてみてください。
+   iOS版AdGuardでは、コンテンツブロッカーに
+   ```
+   @@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$domain=hoge.com
+   @@||googleads.g.doubleclick.net/pagead/id$domain=hoge.com   
+   ```
+   を追加したうえで、DNSフィルタリングを一時無効にするか、`pagead2.googlesyndication.com`をホワイトリストに追加してください。AdGuard DNSなど広告ブロック機能のついたDNSサーバーを使っている場合は、一時ほかのDNSにする必要もあります。
 
   5. AdBlock Notifyの場合
 
