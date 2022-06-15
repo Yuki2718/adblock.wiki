@@ -449,7 +449,7 @@ Vivaldiでは、著作権の問題からもちフィルタ、たまごフィル�
    @@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$domain=hoge.com
    @@||googleads.g.doubleclick.net/pagead/id$domain=hoge.com   
    ```
-   を追加したうえで、DNSフィルタリングを一時無効にするか、`pagead2.googlesyndication.com`をホワイトリストに追加してください。AdGuard DNSなど広告ブロック機能のついたDNSサーバーを使っている場合は、一時ほかのDNSにする必要もあります。
+   を追加したうえで、DNSフィルタリングを一時無効にするか、`pagead2.googlesyndication.com`と`googleads.g.doubleclick.net`を（できれば一時的に）ホワイトリストに追加してください。AdGuard DNSなど広告ブロック機能のついたDNSサーバーを使っている場合は、一時ほかのDNSにする必要もあります。
 
   5. AdBlock Notifyの場合
 
