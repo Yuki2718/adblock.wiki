@@ -27,6 +27,10 @@
   これは個人的な価値観にもかかわるので軽く触れるにとどめますが、現在の広告ブロッカーはユーザーがアクセスする全URLをのぞける強大な権限を持っているため、信頼は大事です。ABPを提供しているeyeo社の主要な収入源は「控えめな広告」という[仕組み](https://easylist-downloads.adblockplus.org/exceptionrules.txt)によるもので、デフォルトで許可される広告の[リスト](https://easylist-downloads.adblockplus.org/exceptionrules.txt)に追加するかわりに、広告事業者からお金を受け取るものです。この許可は設定から無効にすることも可能です。一方で多角的な事業展開をしており、彼ら自身が[広告を提供](https://www.adexchanger.com/online-advertising/the-worlds-largest-ad-blocker-launches-a-dsp/)しだしたり、Android版Edgeに[組み込ませたり](https://forest.watch.impress.co.jp/docs/news/1129778.html)しています。AdBlockは2015年に「身元を明かしたくない」何者かに[買収されました](https://it.srad.jp/story/15/10/03/0122240/)が、実はそれがABP開発元の[eyeo社であることが2021年に判明しました](https://omr.com/de/eyeo-adblock-plus-update/)。当初は買収していないと[コメントしていた](https://www.theregister.com/2015/10/02/adblock_flogged_off_to_mystery_buyer/)ため、それは嘘だったことになります。uBlock（Originでない方）は2018年にAdBlockに買収されているため、eyeo社はuBlockも買収していたということです。
 
   注意点として、ABPはデフォルトでは広告のみをブロックするのに対し、uBlock Originはアクセス解析もブロックするため、これによる不具合に遭遇することがあります。アクセス解析をブロックしたくない方は、フィルターリストからuBlock filters - Privacy, EasyPrivacy, およびPeter Lowe's Ad and tracking server listのチェックを外してください。
+
+  おまけ： AdGuard, uBlock Origin, Brave, Adblock Plus, Vivaldiの標準設定（Vivaldiは広告とトラッカーをブロック）で同じサイトを訪れたときの比較
+
+  ![comparison](https://user-images.githubusercontent.com/58900598/176485780-1abe2cc0-cada-4292-918d-9e22e10fec7a.png)
  
   <sub>1: [Firefox版uBlock Origin公式ページ](https://addons.mozilla.org/ja/firefox/addon/ublock-origin/)：「この拡張機能は、あらかじめ設定されているフィルターのリストが無ければ意味を成しません。ですので、何かしらの形で貢献したいと考えることがあった時は、これらのリストを無料で懸命に更新し続けている方々を思い出してください。」、[uBlock Origin Github公式ページの一節](https://github.com/gorhill/uBlock/wiki/Why-don%27t-you-accept-donations%3F)："Have a thought for the maintainers of the various lists. These lists are everything. This can't be emphasized enough."、また、[AdGuardTeam/AdGuardFilters](https://github.com/AdguardTeam/AdguardFilters)（AdGuardのフィルタ専門リポジトリ）の副題："The place where ads are actually blocked"</sub>
 
