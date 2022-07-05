@@ -30,7 +30,7 @@
 
   おまけ： AdGuard, uBlock Origin, Brave, Adblock Plus, Vivaldiの標準設定（Vivaldiは広告とトラッカーをブロック）で同じサイトを訪れたときの比較
 
-  ![comparison](https://user-images.githubusercontent.com/58900598/176485780-1abe2cc0-cada-4292-918d-9e22e10fec7a.png)
+  ![comparison1](https://user-images.githubusercontent.com/58900598/177373968-39b3ce10-f0ed-4eb0-a105-c6252fda9588.png)
  
   <sub>1: [Firefox版uBlock Origin公式ページ](https://addons.mozilla.org/ja/firefox/addon/ublock-origin/)：「この拡張機能は、あらかじめ設定されているフィルターのリストが無ければ意味を成しません。ですので、何かしらの形で貢献したいと考えることがあった時は、これらのリストを無料で懸命に更新し続けている方々を思い出してください。」、[uBlock Origin Github公式ページの一節](https://github.com/gorhill/uBlock/wiki/Why-don%27t-you-accept-donations%3F)："Have a thought for the maintainers of the various lists. These lists are everything. This can't be emphasized enough."、また、[AdGuardTeam/AdGuardFilters](https://github.com/AdguardTeam/AdguardFilters)（AdGuardのフィルタ専門リポジトリ）の副題："The place where ads are actually blocked"</sub>
 
