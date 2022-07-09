@@ -1,6 +1,6 @@
 ## 広告ブロック FAQ
 
-最終更新：2022/06/16
+最終更新：2022/07/10
 
 内容は各項目執筆時点のものですのでご了承ください。脚注は詳しい方向けです。
 
@@ -515,7 +515,7 @@ Vivaldiでは、著作権の問題からもちフィルタ、たまごフィル�
 
   ![chp_var1](https://user-images.githubusercontent.com/58900598/170859753-9334d17a-b5ee-4eff-beb0-038a71ab0634.png)
 
-  uBlock Originでは基本的にみることはありません。AdGuardでも対処は容易で、たまに言われる[アンチ広告ブロック自体を非表示にできる](https://dic.nicovideo.jp/a/adblock%20plus)ケースに当たります。ルールとしては`hoge.com##div[id^="chp_ads_block"]`だけでほとんどの場合十分です。ただし、非表示で対応できるアンチ広告ブロックは少なく、上記の記事は一般論としてはまちがいです。
+  AdGuard, uBlock Originとも基本的にみることはありません。もし遭遇しても対処は容易で、たまに言われる[アンチ広告ブロック自体を非表示にできる](https://dic.nicovideo.jp/a/adblock%20plus)ケースに当たります。ルールとしては`hoge.com##div.fadeInDown[id$="____equal"][class$="____equal"]`でほとんどの場合十分です。ただし、非表示で対応できるアンチ広告ブロックは少なく、上記の記事は一般論としてはまちがいです。
 
   10. 上記以外
   
