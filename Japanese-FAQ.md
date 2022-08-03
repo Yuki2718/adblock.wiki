@@ -1,6 +1,6 @@
 ## 広告ブロック FAQ
 
-最終更新：2022/07/31
+最終更新：2022/08/03
 
 内容は各項目執筆時点のものですのでご了承ください。脚注は詳しい方向けです。
 
@@ -149,6 +149,8 @@
 <summary><strong>A9</strong></summary>
 
   [やめて](https://twitter.com/gorhill/status/1033706103782170625)[ください](https://twitter.com/gorhill/status/1296122090026946567)。1.で述べたブロッカーとフィルタの区別が理解できれば、無意味なことがわかるはずです<sup>15</sup>。しかもuBlock Originのリソースリダイレクトルールを[無効にしてしまい](https://www.reddit.com/r/firefox/comments/l7xetb/network_priority_for_firefoxs_enhanced_tracking/gl9rn9n/)、いたずらに不具合、アンチ広告ブロック、広告再挿入を引き起こしてしまいますし、`$ghide`や`$badfilter`も無駄にしてしまいます。ブロックを強化したり、アンチ広告ブロックを除去したりしたいのでしたら、するべきことはブロッカーの複数使用ではなく、適切なフィルタの選択です。中級者以上の方であれば、ブラウザの広告ブロック拡張機能にhostsファイルあるいはネットワーク全体のブロックを組み合わせるのもありですし（たとえばPi-hole, AdGuard Home, UnboundなどによるDNSブラックホール。リソースリダイレクトが利かなくなる場合があり、アンチ広告ブロックへの遭遇率が上がるため推奨はしません）、Androidならブラウザ広告をuBlock Originで、その他のアプリをAdGuradでという対処も有効ですが、不具合への対処といった点から初心者にはおすすめしづらいものがあります<sup>16</sup>。また、トラッキング対策のGhosteryやPrivacy Badgerなどを勧める人もいますが、これもほとんど意味がありません。[多くの論文](https://www.reddit.com/r/uBlockOrigin/comments/k6cezt/discussion_is_it_advisable_to_use_privacy_badger/gem3yds/)で、uBlock Origin（デフォルト設定）が最高レベルのトラッキング保護と高パフォーマンスを両立していることが実証されています。トラッキング対策を強化したいなら、やはりフィルタの選択が肝要です<sup>17</sup>。雪フィルタ単独でも日本のサイトにおいてはかなりのトラッカーをブロックしていますが、これにEasyPrivacyかAdGuard Tracking Protectionのどちらか（両方はほとんど無意味）を加えれば多くの人には十分です。これ以上を求めるなら、ブロッカーの併用などより[Medium mode](https://github.com/gorhill/uBlock/wiki/Blocking-mode:-medium-mode)といったデフォルト拒否の採用を考えるべきです。
+
+  2022年8月3日追記：Windscribe VPNの拡張機能、Windscribe - Free Proxy and Ad Blockerは非常に古いバージョンのuBlock Originを組み込んでおり、しばしば問題を起こしています。最新のuBlock Originを導入して同拡張機能のブロック機能は無効にすることをおすすめします。なお、この件についてuBlock Originの作者が[直接抗議](https://twitter.com/gorhill/status/996016461943574528)しており、Windscribe側も対応を約束しましたが何年たっても、再三要請しても[果たされていません](https://twitter.com/gorhill/status/1462789727959064587)。個人的に、Windscribeは新興VPNの中では比較的よいサービスだと思っていますが開発者の倫理意識には疑問を抱かずを得ず、残念です。
 
   <sub>15: たとえばuBlock OriginにAdblock Plusを追加した場合、理論上追加されるブロック項目はuBlock内製フィルタとABP filtersの差分になります。ABP filtersは日本のサイトは一切扱っておらず、海外についてもフランス、ポーランド、ロシア、中国などいくつかの言語を除けばuBlock内製フィルタに遠く及びません。これらの言語は、uBlock Originが（Adblock Plusと異なり）地域用フィルタに高度な文法を利用可能なフィルタリストを採用しているため、内製フィルタで対応する必要がないものになります。なお、併用したブロッカーのカウンターやログに計上されるのはブロック漏れではありません。これはFirefoxのトラッキング防止や、註16でも述べますが条件次第ではブラウザ上のブロックとAdGuard for Android/Windowsを併用した場合にもあてはまります。</sub>
 
@@ -449,7 +451,7 @@ Vivaldiでは、著作権の問題からもちフィルタ、たまごフィル�
 
   ![deblocker_var2](https://user-images.githubusercontent.com/58900598/128063547-13de4703-bcaa-4cac-9824-da7afc18d230.png)
   
-  uBlock Originの場合は`hoge.com##+js(aeld, DOMContentLoaded, adsBlocked)`を追加してみてください。`hoge.com##+js(nostif, show)`に切り替えてみてください。AdGuardでは`hoge.com#%#//scriptlet("prevent-addEventListener", "DOMContentLoaded", "adsBlocked")`を追加してみてください。ダメな場合は`hoge.com#%#//scriptlet("prevent-setTimeout", "showModal()")`に切り替えてみてください。
+  uBlock Originの場合は`hoge.com##+js(aeld, DOMContentLoaded, adsBlocked)`を追加してみてください。ダメな場合は`hoge.com##+js(nostif, show)`か`hoge.com##+js(acs, eval, replace)`に切り替えてみてください。AdGuardでは`hoge.com#%#//scriptlet("prevent-addEventListener", "DOMContentLoaded", "adsBlocked")`を追加してみてください。ダメな場合は`hoge.com#%#//scriptlet("prevent-setTimeout", "showModal()")`か`hoge.com#%#//scriptlet('prevent-eval-if', 'adsBlocked')`に切り替えてみてください。
    iOS版AdGuardでは、コンテンツブロッカーに
    ```
    @@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$domain=hoge.com
