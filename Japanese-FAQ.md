@@ -521,7 +521,12 @@ Vivaldiでは、著作権の問題からもちフィルタ、たまごフィル�
 
   ![chp_var1](https://user-images.githubusercontent.com/58900598/170859753-9334d17a-b5ee-4eff-beb0-038a71ab0634.png)
 
-  AdGuard, uBlock Originとも基本的にみることはありません。もし遭遇しても対処は容易で、たまに言われる[アンチ広告ブロック自体を非表示にできる](https://dic.nicovideo.jp/a/adblock%20plus)ケースに当たります。ただし、非表示で対応できるアンチ広告ブロックは少なく、上記の記事は一般論としてはまちがいです。
+  AdGuard, uBlock Originとも古いバージョンのものは基本的にみないはずです。新しいバージョンに対しては、uBlock Originでは`hoge.com##+js(nostif, overflow)`、AdGuardでは
+  ```
+  hoge.com#$#body > div[id][class][style="display: block;"] { display: none !important; }
+  hoge.com#$#html[style="overflow: hidden;"] { overflow: auto !important; }
+  ```
+  を追加してみてください。  
 
   10. 上記以外
   
