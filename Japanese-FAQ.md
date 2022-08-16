@@ -1,6 +1,6 @@
 ## 広告ブロック FAQ
 
-最終更新：2022/08/03
+最終更新：2022/08/17
 
 内容は各項目執筆時点のものですのでご了承ください。脚注は詳しい方向けです。
 
@@ -68,7 +68,7 @@
 
 <summary><strong>A4</strong></summary>
 
-  2022年5月19日追記：FirefoxもいずれはManifest V3に移行しますが、それによってuBlock Originが死滅するようなことは（作者がやる気をなくさない限り）まずありえません。そもそも、MV3や宣言的アプローチが根本的に悪いというよりGoogle主導の**Chromium** MV3が問題です。MozillaでMV3対応の指揮を執っているRob Wu氏はList Authors Chat（広告ブロックフィルター作者を中心としたコミュニティ）のメンバーでもあり、十分な時間をかけアドオン作者のフィードバックを反映しながら進めていくことを約束しています。仮にブロッカーの機能に一定の制限が出るとしても、それによって実際にセキュリティが向上するならgorhillが反対するとは考えにくく、どこかで妥協点を探すことになると思います。また、MV3の結果として拡張機能のレビューが高速化するならブロッカー側にとっても大きなメリットとなります。
+  2022年5月19日追記：**FirefoxもいずれはManifest V3に移行しますが、それによってuBlock Originが死滅するようなことは（作者がやる気をなくさない限り）まずありえません**。そもそも、MV3や宣言的アプローチが根本的に悪いというよりGoogle主導の**Chromium** MV3が問題です。MozillaでMV3対応の指揮を執っているRob Wu氏はList Authors Chat（広告ブロックフィルター作者を中心としたコミュニティ）のメンバーでもあり、十分な時間をかけアドオン作者のフィードバックを反映しながら進めていくことを約束しています。仮にブロッカーの機能に一定の制限が出るとしても、それによって実際にセキュリティが向上するならgorhillが反対するとは考えにくく、どこかで妥協点を探すことになると思います。また、MV3の結果として拡張機能のレビューが高速化するならブロッカー側にとっても大きなメリットとなります。
   
   まず、専門外ですので以下には間違った点があるかもしれません。<strong>広告ブロック拡張自体はManifest V3準拠のDeclarative Net Request APIでも可能です</strong>。V3移行で広告ブロック拡張が死ぬかのような主張は的外れです。しかし、現状のまま移行されるとuBlock Originのような[高度で柔軟な機能を持った拡張機能](https://twitter.com/gorhill/status/1316734012963119105)は死滅します。それ以上に、少数のボランティアに頼っている現在のフィルタコミュニティは打撃を受けるでしょう<sup>4</sup>。既にiOSは大きな負担となっています。広告ブロックコミュニティ側も、Manifest V3のすべてに反対しているわけではもちろんなく、ちゃんと意味のある制約は受け入れる意思を[示しています](https://github.com/uBlockOrigin/uBlock-issues/issues/338#issuecomment-534261690)。批判の要点は、プライバシー保護が目的というなら[筋違いではないか](https://www.eff.org/ja/deeplinks/2019/07/googles-plans-chrome-extensions-wont-really-help-security)という点と、広告ブロックコミュニティの実情を[理解していない](https://adguard.com/ja/blog/how-ad-blocking-is-done.html)という点が大きいのではないかと思います<sup>5</sup>。webRequest APIのうちブロック以外は残るため、Chromiumチームが挙げているような悪用はManifest V3でも可能で、プライバシー保護への直接的な効果はほぼありません。[Googleの計画](https://developer.chrome.com/docs/extensions/mv3/mv2-sunset/)では2023年1月にManifest V2に基づく拡張機能が一般には使えなくなるため、uBlock OriginがChromiumベースのブラウザ上で使えなくなるものと予想されます。
 
@@ -420,7 +420,7 @@ Vivaldiでは、著作権の問題からもちフィルタ、たまごフィル�
   
   ![antiblock_org_var4](https://user-images.githubusercontent.com/58900598/116763221-0f91f600-aa58-11eb-8b00-59be52128603.png)
 
-  uBlock Originでは`hoge.com##+js(acis, document.addEventListener, google_ad_client)`、AdGuard（iOSおよびAdGuardコンテンツブロッカーを除く）では`hoge.com#%#//scriptlet("abort-current-inline-script", "document.addEventListener", "google_ad_client")`をマイフィルター/ユーザールールに追加してみてください。たまに競合条件により安定して機能しない場合もあります。uBlock Originでは、Firefox上なら`hoge.com##^script:has-text(google_ad_client)`に切り替えてください。AdGuardでは`hoge.com$$script[wildcard="*load*google_ad_client*"][min-length="2000"][max-length="7000"]`に切り替えてみてください（一部のプラットフォームでは機能しません）。それでだめな場合、uBlock Originでは`hoge.com##+js(acis, document.addEventListener, nextFunction)`に、AdGuardでは`hoge.com#%#//scriptlet("prevent-setTimeout", "/\.displayMessage[\s\S]*?\.nextFunction\(\)/")`に切り替えてみてください。iOS版AdGuardでは、コンテンツブロッカーに以下を追加してみてください（これだけではダメな場合もあります）。
+  uBlock Originでは`hoge.com##+js(acis, document.addEventListener, google_ad_client)`、AdGuard（iOSおよびAdGuardコンテンツブロッカーを除く）では`hoge.com#%#//scriptlet('abort-current-inline-script', 'document.addEventListener', '/google_ad_client/')`をマイフィルター/ユーザールールに追加してみてください。たまに競合条件により安定して機能しない場合もあります。uBlock Originでは、Firefox上なら`hoge.com##^script:has-text(google_ad_client)`に切り替えてください。AdGuardでは`hoge.com$$script[wildcard="*load*google_ad_client*"][min-length="2000"][max-length="7000"]`に切り替えてみてください（一部のプラットフォームでは機能しません）。それでダメな場合、uBlock Originでは`hoge.com##+js(acis, document.addEventListener, nextFunction)`に、AdGuardでは`hoge.com#%#//scriptlet("prevent-setTimeout", "/\.displayMessage[\s\S]*?\.nextFunction\(\)/")`に切り替えてみてください。iOS版AdGuardでは、コンテンツブロッカーに以下を追加してみてください（これだけではダメな場合もあります）。
   ```
   @@#*/ad/$image,domain=hoge.com
   @@||hoge.com^$generichide
@@ -433,7 +433,7 @@ Vivaldiでは、著作権の問題からもちフィルタ、たまごフィル�
   
   ![bab_var2](https://user-images.githubusercontent.com/58900598/116763631-06555900-aa59-11eb-94d0-e61209fecde3.png)
   
-  uBlock Originではめったにみることはないはずですが、遭遇した場合は`hoge.com##+js(nosiif, visibility, 1000)`を追加してください。AdGuardでは`hoge.com#%#//scriptlet("prevent-bab")`を追加してください。iOS版AdGuardでは、コンテンツブロッカーに`@@||hoge.com^$generichide`を追加してみてください（これだけではダメな場合もあります）。
+  uBlock Originではめったにみることはないはずですが、遭遇した場合は`hoge.com##+js(nosiif, visibility, 1000)`を追加してください。AdGuardでは`hoge.com#%#//scriptlet("prevent-bab")`を追加してください。iOS版AdGuardでは、コンテンツブロッカーに`@@||hoge.com^$generichide`を追加してみてください。
 
   3. Google Funding Choice Anti-adblockの場合
   
@@ -503,7 +503,7 @@ Vivaldiでは、著作権の問題からもちフィルタ、たまごフィル�
   
   ![ai_front_var2](https://user-images.githubusercontent.com/58900598/129487895-04fb7607-13cd-409f-9174-ae73bd23e9b0.png)
   
-  uBlock Originでは`hoge.com##+js(aopr, b2a)`、AdGuardでは`hoge.com#%#//scriptlet("abort-on-property-read", "ai_wait_for_jquery")`を追加してください。iOS版AdGuardでは、コンテンツブロッカーに以下を追加したうえで、DNSフィルタリングを一時無効にしてください。
+  uBlock Originでは基本的にみることはありませんが、外部フィルタを追加している場合などみる場合もあります。その場合、`hoge.com##+js(aopr, ai_run_scripts)`を追加してください。AdGuardでは`hoge.com#%#//scriptlet("abort-on-property-read", "ai_run_scripts")`を追加してください。iOS版AdGuardでは、コンテンツブロッカーに以下を追加したうえで、DNSフィルタリングを一時無効にしてください。
   ```
   @@||hoge.com^generichide
   @@/wp-content/plugins/ad-inserter/*$domain=hoge.com
@@ -521,7 +521,7 @@ Vivaldiでは、著作権の問題からもちフィルタ、たまごフィル�
 
   ![chp_var1](https://user-images.githubusercontent.com/58900598/170859753-9334d17a-b5ee-4eff-beb0-038a71ab0634.png)
 
-  AdGuard, uBlock Originとも基本的にみることはありません。もし遭遇しても対処は容易で、たまに言われる[アンチ広告ブロック自体を非表示にできる](https://dic.nicovideo.jp/a/adblock%20plus)ケースに当たります。~~ルールとしては`hoge.com##div.fadeInDown[id$="____equal"][class$="____equal"]`でほとんどの場合十分です。~~ただし、非表示で対応できるアンチ広告ブロックは少なく、上記の記事は一般論としてはまちがいです。
+  AdGuard, uBlock Originとも基本的にみることはありません。もし遭遇しても対処は容易で、たまに言われる[アンチ広告ブロック自体を非表示にできる](https://dic.nicovideo.jp/a/adblock%20plus)ケースに当たります。ただし、非表示で対応できるアンチ広告ブロックは少なく、上記の記事は一般論としてはまちがいです。
 
   10. 上記以外
   
