@@ -1,6 +1,6 @@
 ## 広告ブロック FAQ
 
-最終更新：2022/08/17
+最終更新：2022/08/21
 
 内容は各項目執筆時点のものですのでご了承ください。脚注は詳しい方向けです。
 
@@ -58,7 +58,7 @@
 
   [A1](https://github.com/Yuki2718/adblock/wiki/Japanese-FAQ#q1-adblock%E3%82%84adblock-plusabp%E3%81%A7%E3%81%AF%E3%83%80%E3%83%A1%E3%81%AA%E3%81%AE%E3%81%A7%E3%81%99%E3%81%8B)を参照していただきたいのですが、豆腐フィルタやもちフィルタが採用しているuBlock Origin文法に対応した組込みブロッカーは、PCでは私の知る限りBraveのみです。（Rustの制約により一部の正規表現フィルタが機能しない、ドメインワイルドカードがまだ機能しないなど、対応は不完全です）。Vivaldiは基本的な文法しかサポートしていません。Manifest V3問題から移行先にあげられることがありますが、2021年5月現在のVivaldiの実装ではむしろV3対応のブロック拡張のほうが自由度が高いです。いずれにせよ、もし広告ブロック拡張機能を追加するのであれば組込みのブロッカーは完全に無効にし、併用は避けるべきです。
 
-  なお、あまり知られていなさそうですがBraveの広告ブロックは標準ではファーストパーティー広告、つまり訪問したサイトから直接配信される広告（たとえば検索エンジンの広告）はブロックしません。Shields設定からブロックを「積極的」に変えることでそれらもブロックされるようになります。また、デフォルト設定では日本語のモバイルサイトにほとんど対応していません。
+  なお、あまり知られていなさそうですが**Braveの広告ブロックは標準ではファーストパーティー広告、つまり訪問したサイトから直接配信される広告（たとえば検索エンジンの広告）はブロックしません**。Shields設定からブロックを「積極的」に変えることでそれらもブロックされるようになります。また、**デフォルト設定では日本語のモバイルサイトにほとんど対応していない**ため、モバイルでご利用の方は必ず`chrome://adblock`から[Adguard Mobile](https://filters.adtidy.org/extension/ublock/filters/11.txt)を追加してください（[A20](https://github.com/Yuki2718/adblock/wiki/Japanese-FAQ#q20-ublock-origin%E4%BB%A5%E5%A4%96%E3%81%AE%E3%83%96%E3%83%AD%E3%83%83%E3%82%AB%E3%83%BCpc%E3%81%A7%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%81%AE%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF%E6%A7%8B%E6%88%90%E3%82%92%E6%95%99%E3%81%88%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84)参照）。
 
 </details>
 
@@ -102,7 +102,7 @@
 
 <summary><strong>A6</strong></summary>
 
-  [A5](https://github.com/Yuki2718/adblock/wiki/Japanese-FAQ#q1-adblock%E3%82%84adblock-plusabp%E3%81%A7%E3%81%AF%E3%83%80%E3%83%A1%E3%81%AA%E3%81%AE%E3%81%A7%E3%81%99%E3%81%8B)で述べたように、Nanoはいらないと思います。uBlock Originに戻したことでアンチ広告ブロックが出るようになったという人は十中八九、フィルタ選択を間違えていると疑われます。まず、uBlock filtersが有効なことを確認し、それからほかのフィルタについても見直してみてください。初心者の方はフィルタを追加する方向に動いてしまいがちですが、AdGuardへの報告ではむしろ過剰購読により惹起してしまっているケースが後を絶ちません。追加する前に、減らすか切り替えることをご検討ください。また、アンチ広告ブロックのテストページはuBlock filtersの対象外です<sup>9</sup>。テストページでブロッカーが検知されるからと言って、アンチ広告ブロック対策がされていないと早合点しないでください。それでもアンチ広告ブロックに遭遇してしまった場合<sup>10</sup>、[フィルタ作者に報告してください](https://www.reddit.com/r/firefox/comments/jbua53/nanoadblocker_nanodefender_is_malware_now/g8xrhct/)。フィルタで対処できないアンチ広告ブロックは知られておらず、サイト側がこちらの対策を監視していたちごっこにならない限りは必ず対処できます<sup>11</sup>。予防的な対処がしたいのであれば、一番簡単で効果的なのは「汎用非表示フィルターを無視する」にチェックを入れることです。ただし広告枠やテキスト広告、一部ポップアップが隠し切れなくなるなど副作用もあるため、中級者以上（ある程度自己対処できる方）向けです。どうしても標準のリストと日本用フィルタ以外にフィルタを追加したいのであれば、せいぜいAdGuard Baseくらいでしょう（uBlock Originの設定の、フィルターリスト ＞ 広告にあるものを使ってください）。まれにuBlock filters未対応のアンチ広告ブロックに対応している場合もあります。ただし、uBlock Originで使うとそれなりに不具合もあり、逆にアンチ広告ブロックを起動してしまうこともあります（[一例](https://forums.lanik.us/viewtopic.php?f=62&t=45330)。スクリプトレットの[干渉により起動する](https://github.com/AdguardTeam/AdguardFilters/commit/fbcf7f463f7486287781e6da8e750c0d2236c73d)ケースも[時々あります](https://github.com/AdguardTeam/AdguardFilters/commit/60467472ec69267d3a3117008299f6e83050d2c7)）。Fxxk Fxxkadblock（あえて伏字）は[A18](https://github.com/Yuki2718/adblock/wiki/Japanese-FAQ#q18-ublock-origin%E4%BB%A5%E5%A4%96%E3%81%AE%E3%83%96%E3%83%AD%E3%83%83%E3%82%AB%E3%83%BCpc%E3%81%A7%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%81%AE%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF%E6%A7%8B%E6%88%90%E3%82%92%E6%95%99%E3%81%88%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84)と同様の理由に加え、不具合リスクの高いルールやパフォーマンス負荷の高いルールが多いためおすすめしませんし、uBlock filtersとBaseがあればまず不要です<sup>12</sup>。Fanboy's problematic-sitesは[A18](https://github.com/Yuki2718/adblock/wiki/Japanese-FAQ#q18-ublock-origin%E4%BB%A5%E5%A4%96%E3%81%AE%E3%83%96%E3%83%AD%E3%83%83%E3%82%AB%E3%83%BCpc%E3%81%A7%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%81%AE%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF%E6%A7%8B%E6%88%90%E3%82%92%E6%95%99%E3%81%88%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84)で述べたFanboy's Enhanced Tracking Listのサブフィルタで、A18と同様の理由でおすすめしません。これらのフィルタで効果がある方は、もともとご利用のフィルタがアンチ広告ブロックのトリガーを引いてしまっている場合がほとんどです。一方、AdGuard AnnoyancesやuBlock filters - Annoyances、ついでにAdblock Warning Removal Listが対応するのはA5で述べたようにソフトアンチブロック、つまり邪魔にならないか×を押せば消せるようなものですので、悩む方は少ないと思います。とくにAdblock Warning Removal Listはロシア語のマニアックなサイトを見る人以外には無意味といってよく、uBlock Originでブラックリスト指定されています。アンチ広告ブロックは個別対応ではきりがないため、雪フィルタにおいてはトリガーをできるだけ丁寧に迂回して個別対策の必要性を減らしています。ほかの日本用フィルタと併用されるとこうした努力が水泡に帰す可能性があるため、やめてください。
+  [A5](https://github.com/Yuki2718/adblock/wiki/Japanese-FAQ#q1-adblock%E3%82%84adblock-plusabp%E3%81%A7%E3%81%AF%E3%83%80%E3%83%A1%E3%81%AA%E3%81%AE%E3%81%A7%E3%81%99%E3%81%8B)で述べたように、Nanoはいらないと思います。uBlock Originに戻したことでアンチ広告ブロックが出るようになったという人は十中八九、フィルタ選択を間違えていると疑われます。まず、uBlock filtersが有効なことを確認し、それからほかのフィルタについても見直してみてください。初心者の方はフィルタを追加する方向に動いてしまいがちですが、AdGuardへの報告ではむしろ過剰購読により惹起してしまっているケースが後を絶ちません。追加する前に、減らすか切り替えることをご検討ください。また、アンチ広告ブロックのテストページはuBlock filtersの対象外です<sup>9</sup>。テストページでブロッカーが検知されるからと言って、アンチ広告ブロック対策がされていないと早合点しないでください。それでもアンチ広告ブロックに遭遇してしまった場合<sup>10</sup>、[フィルタ作者に報告してください](https://www.reddit.com/r/firefox/comments/jbua53/nanoadblocker_nanodefender_is_malware_now/g8xrhct/)。フィルタで対処できないアンチ広告ブロックは知られておらず、サイト側がこちらの対策を監視していたちごっこにならない限りは必ず対処できます<sup>11</sup>。予防的な対処がしたいのであれば、一番簡単で効果的なのは「汎用非表示フィルターを無視する」にチェックを入れることです。ただし広告枠やテキスト広告、一部ポップアップが隠し切れなくなるなど副作用もあるため、中級者以上（ある程度自己対処できる方）向けです。また、Firefoxの強化型トラッキング防止機能は無効にしたほうが遭遇率が下がります。どうしても標準のリストと日本用フィルタ以外にフィルタを追加したいのであれば、せいぜいAdGuard Baseくらいでしょう（uBlock Originの設定の、フィルターリスト ＞ 広告にあるものを使ってください）。まれにuBlock filters未対応のアンチ広告ブロックに対応している場合もあります。ただし、uBlock Originで使うとそれなりに不具合もあり、逆にアンチ広告ブロックを起動してしまうこともあります（[一例](https://forums.lanik.us/viewtopic.php?f=62&t=45330)。スクリプトレットの[干渉により起動する](https://github.com/AdguardTeam/AdguardFilters/commit/fbcf7f463f7486287781e6da8e750c0d2236c73d)ケースも[時々あります](https://github.com/AdguardTeam/AdguardFilters/commit/60467472ec69267d3a3117008299f6e83050d2c7)）。Fxxk Fxxkadblock（あえて伏字）は[A18](https://github.com/Yuki2718/adblock/wiki/Japanese-FAQ#q18-ublock-origin%E4%BB%A5%E5%A4%96%E3%81%AE%E3%83%96%E3%83%AD%E3%83%83%E3%82%AB%E3%83%BCpc%E3%81%A7%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%81%AE%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF%E6%A7%8B%E6%88%90%E3%82%92%E6%95%99%E3%81%88%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84)と同様の理由に加え、不具合リスクの高いルールやパフォーマンス負荷の高いルールが多いためおすすめしませんし、uBlock filtersとBaseがあればまず不要です<sup>12</sup>。Fanboy's problematic-sitesは[A18](https://github.com/Yuki2718/adblock/wiki/Japanese-FAQ#q18-ublock-origin%E4%BB%A5%E5%A4%96%E3%81%AE%E3%83%96%E3%83%AD%E3%83%83%E3%82%AB%E3%83%BCpc%E3%81%A7%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%81%AE%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF%E6%A7%8B%E6%88%90%E3%82%92%E6%95%99%E3%81%88%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84)で述べたFanboy's Enhanced Tracking Listのサブフィルタで、A18と同様の理由でおすすめしません。これらのフィルタで効果がある方は、もともとご利用のフィルタがアンチ広告ブロックのトリガーを引いてしまっている場合がほとんどです。一方、AdGuard AnnoyancesやuBlock filters - Annoyances、ついでにAdblock Warning Removal Listが対応するのはA5で述べたようにソフトアンチブロック、つまり邪魔にならないか×を押せば消せるようなものですので、悩む方は少ないと思います。とくにAdblock Warning Removal Listはロシア語のマニアックなサイトを見る人以外には無意味といってよく、uBlock Originでブラックリスト指定されています。アンチ広告ブロックは個別対応ではきりがないため、雪フィルタにおいてはトリガーをできるだけ丁寧に迂回して個別対策の必要性を減らしています。ほかの日本用フィルタと併用されるとこうした努力が水泡に帰す可能性があるため、やめてください。
 
   <sub>9: 雪フィルタでも対象外としていましたが、初心者の混乱を避けるため対応してみました。</sub> 
 
@@ -532,7 +532,7 @@ Vivaldiでは、著作権の問題からもちフィルタ、たまごフィル�
   
   アンチ広告ブロックプラグインにはほかにも多くのファミリーがあり、ここで網羅することはできません。また、独自実装のものも増えています。以下ではそうした場合にもしかしたら機能するかもしれない簡易的な対処をまとめます。
 
-  uBlock Origin：まず、以下を追加
+  uBlock Origin：まず、（Firefoxの場合はトラッキング防止を無効にして）以下を追加
   ```
   *$image,redirect-rule=1x1.gif,domain=hoge.com
   *$script,redirect-rule=noop.js,domain=hoge.com
@@ -541,14 +541,14 @@ Vivaldiでは、著作権の問題からもちフィルタ、たまごフィル�
   ```
   ダメなら`||hoge.com^$inline-script`に切り替え、ただしサイトの機能を壊す可能性が高い。
 
-  AdGuard：まず、DNSフィルタリングを無効化して以下を追加
+  AdGuard：まず、DNSフィルタリング（とFirefoxの場合はトラッキング防止）を無効化して以下を追加
   ```
   $image,redirect-rule=1x1-transparent.gif,domain=hoge.com
   $script,redirect-rule=noopjs,domain=hoge.com
   ||googlesyndication.com/pagead/js/adsbygoogle.js$script,xmlhttprequest,redirect-rule=googlesyndication-adsbygoogle,domain=hoge.com
   @@||hoge.com^$generichide
   ```
-  ダメなら`||hoge.com^$csp=script-src 'self' 'unsafe-eval' http: https:`に切り替え（DNSフィルタリングを無効化した人は戻してよい）、ただしサイトの機能を壊す可能性が高い。
+  ダメなら`||hoge.com^$csp=script-src 'self' 'unsafe-eval' http: https:`に切り替え（DNSフィルタリングやトラッキング防止を無効化した人は戻してよい）、ただしサイトの機能を壊す可能性が高い。
 
 </details>
 
