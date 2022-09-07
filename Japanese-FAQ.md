@@ -186,6 +186,8 @@
 
 きちんと信頼性のある広告ブロックテストを作ることは理論上は可能ですが、AV Comparativesのような機関でなければ難しいと思います。
 
+</details>
+
 ### 2. uBlock Origin
 
 #### Q2-1 ブロックのカウンターが上がり続けます。/Adblock PlusのほうがuBlock Originよりたくさんブロックしているようです。
