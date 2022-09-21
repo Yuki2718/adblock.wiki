@@ -138,7 +138,7 @@
   
   PCではブラウザ上のブロックで大抵の人は足りると思います。この場合、一番のおすすめはuBlock Originです。Macは使っていないのでわかりませんが、FirefoxならuBlock Originが使えるようです。モバイルではアプリ内の広告もまれではないため、デバイス全体をカバーできた方がよいでしょう。AdGuard for Android/AdGuard for iOS（PlayストアにあるAdGuardは似て非なるものですので注意）がもっともメジャーで、かつ機能的にも十分だと思います<sup>1-14</sup>。[なんJ AdGuard部](https://wikiwiki.jp/nanj-adguard/)さんに記事がまとまっています。なお、iOSではiOS15と14以下で機能に大きな差があります。ネットワーク全体をカバーするには、Pi-holeやAdGuard Homeを使う方法と、DNSキャッシュサーバーを広告ブロック機能のあるものにする簡易的な方法があります。AdGuard Homeについては280blockerさんがわかりやすい[記事](https://280blocker.net/blog/20181027/1254/)を書いてくださっています。ただしこれらはドメイン単位の粗いブロックしかできないため、各デバイスのブロッカーを置き換えることはできません。少々乱暴に、主要なブロッカーを機能を機能が強力な順に並べる（フィルターによる差は無視）と
 
-  AdGuard（iOS、コンテンツブロッカーを除く）, uBlock Origin > Brave >> Adblock Plus, AdBlock, Safariコンテンツブロッカー（Mac, iOS15）, Chromium Manifest V3下のブロッカー >> Safariコンテンツブロッカー（iOS14）, Vivaldi >> ドメインブロック（hostsファイル、広告ブロックDNS、Pi-holeなど）
+  AdGuard（iOS、コンテンツブロッカーを除く）, uBlock Origin > Brave > Adblock Plus, AdBlock, Safariコンテンツブロッカー（Mac, iOS15）, Chromium Manifest V3下のブロッカー >> Safariコンテンツブロッカー（iOS14）, Vivaldi >> ドメインブロック（hostsファイル、広告ブロックDNS、Pi-holeなど）
 
   のようになると思います。
   
