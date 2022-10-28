@@ -1,6 +1,6 @@
 ## 広告ブロック FAQ
 
-最終更新：2022/09/17
+最終更新：2022/10/29
 
 内容は各項目執筆時点のものですのでご了承ください。脚注は詳しい方向けです。
 
@@ -295,7 +295,7 @@
 
   もう少し具体的に、PCの場合なら（あくまで参考程度にお願いします）
   - 内製：最低でもuBlock₀ filtersは維持することをおすすめします。ほかのフィルタに比べると不具合の率が少なく、日本語サイト利用者でもメリットは大きいです。Badware risksやUnbreakは意味がわかっている人は外してもよいですが、明確な理由がなければ維持するのが無難でしょう。新規追加されたQuick fixesは一部のサイトのいたちごっこへの対策と、深刻な不具合の迅速な修正を兼ねるものです。
-  - 広告：海外サイトをよく見る人はEasyListを維持。日本のサイトしか見ない人で、もちフィルタ、豆腐フィルタ、雪フィルタを選択する場合は好みで外してもよい
+  - 広告：海外サイトをよく見る人はEasyListを維持。日本のサイトしか見ない人で、もちフィルタ、豆腐フィルタ、雪フィルタを選択する場合は好みで外してもよい。非表示/整形の意味がわかっており、必要ない中級者以上の方ならEasyList without element hiding rulesも選択肢となります。これはEasyListから整形フィルタを除いたもので、初期にはuBlock組込みリストの一つでした。
   - プライバシー：トラッキングを気にしない人、または雪フィルタ使用者は外してもよい<sup>3-6</sup>。気にする人で、雪以外の日本語フィルタ使用または海外サイトをよく使うなら、平均的なブロック性能が高いが不具合も多いEasyPrivacyを維持するか、不具合は少ないが漏れも多い（※日本のトラッカーに限っていえばそうでもない）AdGuard Tracking Protectionに切り替え。Block Outsider Intrusion into LANはLANへのフィンガープリンティングやCSFRなどの攻撃を防ぐもので、不具合はまれです。一般にコンシューマー向けのルーター等LAN機器のセキュリティは低いと[言われており](https://routersecurity.org/consumerrouters.php)、個人的には有効にしておいてよいと思います（ファームウェア更新など基本的なセキュリティ対策の補完として）
   - マルウェアドメイン：お好みで。デフォルトのOnline Malicious URL Blocklistはブラウザのセキュリティ機能（Google Safe Browsing）とデータ共有しており、大部分はブラウザでブロックされます
   - 迷惑系：ソーシャルボタンを消したい人はAdGuard Social Mediaを追加してもよいでしょう。ただし、もちおさんが提供されている[ことりフィルタ](https://eeii0a5l.github.io/mochifilter_homepage/kotori.html)やこちらで提供している[あられフィルタ](https://github.com/Yuki2718/adblock/blob/master/japanese/README-JP.md#yukis-ublock-japanese-filters---social-%E3%81%82%E3%82%89%E3%82%8C%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF)も検討してみてください。あられはAdGuard Social Mediaの併用も可能です。ほかの迷惑要素についても同じく、AdGuard Annoyances, [ねぎフィルタ](https://eeii0a5l.github.io/mochifilter_homepage/negi.html), [みぞれフィルタ](https://github.com/Yuki2718/adblock/blob/master/japanese/README-JP.md#yukis-ublock-japanese-filters---annoyances-%E3%81%BF%E3%81%9E%E3%82%8C%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF)からの選択をおすすめします。uBlock₀ filters - Annoyancesはやや特殊で、主にソフトアンチ広告ブロックと右クリック/コピー禁止系への対策になりますが、Fanboy AnnoyanceおよびAdGuard Annoyancesの一部ルールがuBlock Origin上で無効化されてしまう場合の補完も兼ねています。EasyList Cookieを含むFanboy系は不具合の率が高く、初心者にはおすすめしません。クッキーの同意ダイアログのみ消したい方は[Yuki's Cookie Dialogue filters](https://github.com/Yuki2718/adblock/blob/master/japanese/README-JP.md#yukis-cookie-dialogue-filters-%E6%97%A7sabre-filters-2)もご検討ください。
@@ -740,7 +740,7 @@ AdGuard URL Tracking ProtectionとActually Legitimate URL Shortener Tool
   
   - そもそも何が問題なのかわからないケースも多いです。日本語で構いませんので（スクリーンショット中に日本語で説明を入れるのは控えてください）、一言、説明を加えてください。できればスクリーンショット中にマーキングをしていただけるとなおよいです。
 
-  - AdGuardには何をブロックするかについて[一定の基準](https://kb.adguard.com/ja/general/adguard-filter-policy)があります。たとえば、SNS用フィルタではシェアボタンはブロックしますが、フォローボタンは一部例外（明らかに冗長で不要な場合など）を除きブロックしません。また、トラフィックが少ないサイト（目安として月30,000以下）は原則として個別対処しません<sup>5-1</sup>。上記リンクはあくまで総論なので、実際には現場で決められた指針や例外も多くあり、判断に迷う場合は議論して方針を決めています。議論はGitHub上でオープンに行うこともありますし、内部チャンネルで行うこともあります。既に対処しないと決まったケースの再報告も多いため、過去に同様の事例がないか報告前に検索いただけるととても助かります。AdGuardの基準に当てはまらなくても個人的に邪魔だから消したいという場合、その旨をコメントいただければユーザールールに追加するフィルタを提案します。
+  - AdGuardには何をブロックするかについて[一定の基準](https://kb.adguard.com/ja/general/adguard-filter-policy)があります。たとえば、SNS用フィルタではシェアボタンはブロックしますが、フォローボタンは一部例外（明らかに冗長で不要な場合など）を除きブロックしません。また、トラフィックが少ないサイト（目安として月100,000以下）は原則として個別対処しません<sup>5-1</sup>。上記リンクはあくまで総論なので、実際には現場で決められた指針や例外も多くあり、判断に迷う場合は議論して方針を決めています。議論はGitHub上でオープンに行うこともありますし、内部チャンネルで行うこともあります。既に対処しないと決まったケースの再報告も多いため、過去に同様の事例がないか報告前に検索いただけるととても助かります。AdGuardの基準に当てはまらなくても個人的に邪魔だから消したいという場合、その旨をコメントいただければユーザールールに追加するフィルタを提案します。
 
   <sub>5-1: 既存のルールにドメインを追加するだけで済むなど、変更が少ない場合は担当者の判断で対処することもできます。</sub>
 
